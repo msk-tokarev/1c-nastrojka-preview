@@ -1,0 +1,96 @@
+---
+import { SITE, href } from '../data/site';
+
+interface Props {
+  formTitle?: string;
+  ctaText?: string;
+  sectionTitle?: string;
+  sectionSubtitle?: string;
+  placeholderTask?: string;
+}
+
+const {
+  formTitle = 'Заявка на консультацию',
+  ctaText = 'Отправить заявку',
+  sectionTitle = 'Обсудим вашу задачу',
+  sectionSubtitle = 'Отвечу в течение рабочего дня, проведу первичную диагностику (30–40 мин бесплатно) и зафиксирую смету.',
+  placeholderTask = 'Например: не закрывается месяц, нужно обновить нетиповую базу или настроить «Честный ЗНАК»',
+} = Astro.props;
+---
+
+<section class="section bg-navy" id="contact" aria-labelledby="contact-title">
+  <div class="container contact">
+    <div class="contact__copy">
+      <h2 id="contact-title">{sectionTitle}</h2>
+      <p>{sectionSubtitle}</p>
+
+      <div class="contact__quick">
+        <a class="btn btn--outline-light" href={`tel:${SITE.phoneRaw}`}>
+          <svg aria-hidden="true"><use href="#i-phone" /></svg>
+          Позвонить
+        </a>
+        <a class="btn btn--outline-light" href={SITE.telegramUrl} rel="noopener">
+          <svg aria-hidden="true"><use href="#i-telegram" /></svg>
+          Telegram
+        </a>
+      </div>
+
+      <ul class="contact__list">
+        <li><span>Телефон</span><a href={`tel:${SITE.phoneRaw}`}>{SITE.phoneDisplay}</a></li>
+        <li><span>Telegram</span><a href={SITE.telegramUrl} rel="noopener">{SITE.telegramHandle}</a></li>
+        <li><span>Почта</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><span>Адрес</span><span>г. {SITE.address.city}, {SITE.address.street}</span></li>
+        <li><span>График</span><span>{SITE.hours}</span></li>
+        <li><span>Реквизиты</span><span>{SITE.legalName}, ИНН {SITE.inn}</span></li>
+      </ul>
+    </div>
+
+    <form class="form" action="#" method="post">
+      <h3 class="form__title">{formTitle}</h3>
+
+      <div class="field">
+        <label for="fos-name">Имя</label>
+        <input class="input" id="fos-name" name="name" type="text" autocomplete="name" required />
+      </div>
+
+      <div class="field">
+        <label for="fos-phone">Телефон</label>
+        <input class="input" id="fos-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (999) 000-00-00" required />
+      </div>
+
+      <div class="field field--full">
+        <label for="fos-company">Компания / ИНН и конфигурация 1С</label>
+        <input
+          class="input"
+          id="fos-company"
+          name="company"
+          type="text"
+          autocomplete="organization"
+          placeholder="Например: ООО «Сибирь», 1С:УТ 11"
+        />
+      </div>
+
+      <div class="field field--full">
+        <label for="fos-task">Описание задачи</label>
+        <textarea class="input" id="fos-task" name="task" rows="4" placeholder={placeholderTask}></textarea>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" name="consent" required />
+        <span>
+          Даю согласие на обработку персональных данных в соответствии с{' '}
+          <a href={href('/politika-konfidencialnosti/')}>политикой конфиденциальности (152-ФЗ)</a>
+        </span>
+      </label>
+
+      <button class="btn btn--primary btn--block" type="submit">{ctaText}</button>
+      <p class="form__note">Контакты не передаются третьим лицам. Работаю по договору с ИП и NDA.</p>
+
+      <noscript>
+        <p class="form__note">
+          Для отправки формы включите JavaScript или позвоните напрямую: {SITE.phoneDisplay} ({SITE.email}).
+        </p>
+      </noscript>
+    </form>
+  </div>
+</section>

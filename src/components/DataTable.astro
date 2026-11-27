@@ -1,0 +1,47 @@
+---
+import { href } from '../data/site';
+import type { TableBlock } from '../data/types';
+export type { TableBlock };
+
+interface Props {
+  table: TableBlock;
+}
+
+const { table } = Astro.props;
+---
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <caption>{table.caption}</caption>
+    <thead>
+      <tr>
+        {table.headers.map((h) => (
+          <th scope="col">{h}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {table.rows.map((row) => (
+        <tr>
+          {row.map((cell, ci) => {
+            const isObj = typeof cell === 'object' && cell !== null;
+            const text = isObj ? cell.text : cell;
+            const linkHref = isObj && cell.href ? href(cell.href) : undefined;
+            if (ci === 0) {
+              return (
+                <th scope="row">
+                  {linkHref ? <a class="text-link" href={linkHref}>{text}</a> : text}
+                </th>
+              );
+            }
+            return (
+              <td>
+                {linkHref ? <a class="text-link" href={linkHref}>{text}</a> : text}
+              </td>
+            );
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

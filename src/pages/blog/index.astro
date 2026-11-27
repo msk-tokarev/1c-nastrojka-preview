@@ -1,0 +1,105 @@
+---
+import { href } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { PAGES_TZ } from '../../data/pages-tz';
+import { BLOG_ARTICLES } from '../../data/extra-content';
+
+const page = PAGES_TZ['/blog/'];
+---
+
+<BaseLayout
+  url={page.url}
+  title={page.title}
+  description={page.description}
+  schemaTypes={page.schemaTypes}
+  breadcrumbs={page.breadcrumbs}
+  faq={page.faq}
+  serviceName={page.h1}
+  priceFrom={page.priceFrom}
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div>
+        <Breadcrumbs items={page.breadcrumbs} />
+        <p class="hero__kicker">{page.hero.kicker}</p>
+        <h1 id="hero-title">{page.h1}</h1>
+        <p class="hero__lead">{page.hero.lead}</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contact">{page.hero.ctaPrimary}</a>
+          <a class="btn btn--outline-light" href={href("/ceny/")}>{page.hero.ctaSecondary}</a>
+        </div>
+      </div>
+
+      <aside class="routes" aria-label="Ключевые материалы">
+        <p class="routes__head">Избранные кейсы</p>
+        <div class="routes__list">
+          {page.hero.highlights.map((hl) => (
+            <div class="routes__item">
+              <span><strong>{hl.title}</strong><small>{hl.note}</small></span>
+              <svg aria-hidden="true"><use href="#i-check" /></svg>
+            </div>
+          ))}
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bg-paper" aria-labelledby="blog-list-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="label">Практика и разборы</span>
+        <h2 id="blog-list-title">Кейсы внедрения и технические статьи по 1С</h2>
+        <p>Фильтруйте по интересующей теме и переходите на соответствующие услуги для оценки вашей задачи.</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-8" id="blog-filter" role="group" aria-label="Фильтр рубрик">
+        <button type="button" class="btn btn--primary btn--sm" data-cat="all">Все материалы</button>
+        <button type="button" class="btn btn--outline btn--sm" data-cat="cases">Кейсы внедрения</button>
+        <button type="button" class="btn btn--outline btn--sm" data-cat="dev">Разработка и БСП</button>
+        <button type="button" class="btn btn--outline btn--sm" data-cat="buh">Бухгалтерия и закрытие</button>
+        <button type="button" class="btn btn--outline btn--sm" data-cat="marking">Маркировка и 54-ФЗ</button>
+      </div>
+
+      <div class="hub-grid">
+        {BLOG_ARTICLES.map((art) => (
+          <article class="hub-card" data-blog-cat={art.category}>
+            <div class="flex items-center justify-between gap-2">
+              <span class="label m-0">{art.categoryLabel}</span>
+              {art.metric && <span class="tag">{art.metric}</span>}
+            </div>
+            <h3>{art.title}</h3>
+            <p>{art.summary}</p>
+            <p class="text-[var(--ink-2)] text-[14.5px]">{art.details}</p>
+            <div class="tags">
+              {art.tags.map((t) => <span class="tag">{t}</span>)}
+            </div>
+            <div class="hub-card__foot">
+              <a class="text-link" href={href(art.targetUrl)}>
+                {art.targetLabel} <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--compact bg-white">
+    <div class="container">
+      <div class="audit mt-0">
+        <div>
+          <h3>Нужна оценка похожей задачи для вашей базы?</h3>
+          <p>Проведу 30–40 минутную экспресс-диагностику бесплатно и подскажу ориентир бюджета.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <a class="btn btn--primary" href={href("/ceny/#calculator")}>Рассчитать в калькуляторе</a>
+          <a class="btn btn--outline" href={href("/uslugi/audit-konsultacii/")}>Подробнее об аудите 1С</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactForm formTitle={page.fos.title} ctaText={page.fos.cta} placeholderTask={page.fos.placeholder} />
+</BaseLayout>

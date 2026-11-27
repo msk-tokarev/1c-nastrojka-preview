@@ -1,0 +1,108 @@
+---
+import { href } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DataTable from '../../components/DataTable.astro';
+import Calculator from '../../components/Calculator.astro';
+import LocalTrustBlock from '../../components/LocalTrustBlock.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { PAGES_TZ, USLUGI_SLUGS } from '../../data/pages-tz';
+
+const page = PAGES_TZ['/uslugi/'];
+---
+
+<BaseLayout
+  url={page.url}
+  title={page.title}
+  description={page.description}
+  schemaTypes={page.schemaTypes}
+  breadcrumbs={page.breadcrumbs}
+  faq={page.faq}
+  serviceName={page.h1}
+  priceFrom={page.priceFrom}
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div>
+        <Breadcrumbs items={page.breadcrumbs} />
+        <p class="hero__kicker">{page.hero.kicker}</p>
+        <h1 id="hero-title">{page.h1}</h1>
+        <p class="hero__lead">{page.hero.lead}</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contact">{page.hero.ctaPrimary}</a>
+          <a class="btn btn--outline-light" href="#calculator">{page.hero.ctaSecondary}</a>
+        </div>
+        <ul class="hero__facts">
+          {page.hero.facts.map((fact) => (
+            <li><svg aria-hidden="true"><use href="#i-check" /></svg>{fact}</li>
+          ))}
+        </ul>
+      </div>
+
+      <aside class="routes" aria-label="Ключевые направления">
+        <p class="routes__head">Популярные услуги</p>
+        <ul class="routes__list">
+          {USLUGI_SLUGS.slice(0, 4).map((u) => (
+            <li>
+              <a href={href(u.url)}>
+                <span><strong>{u.h1}</strong><small>от {Number(u.priceFrom).toLocaleString('ru-RU')} ₽</small></span>
+                <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="routes__foot"><span>Омск и РФ</span><span>Ставка от 2 800 ₽/ч</span></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bg-paper" aria-labelledby="catalog-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="label">Каталог услуг</span>
+        <h2 id="catalog-title">Все 9 направлений услуг 1С в Омске</h2>
+        <p>Выберите нужную услугу, чтобы посмотреть состав работ, типовые сроки, таблицу цен и онлайн-калькулятор.</p>
+      </div>
+      <div class="hub-grid">
+        {USLUGI_SLUGS.map((u) => (
+          <article class="hub-card">
+            <span class="label">{u.section}</span>
+            <h3><a href={href(u.url)} class="no-underline hover:text-[var(--accent)]">{u.h1}</a></h3>
+            <p>{u.hero.lead}</p>
+            <div class="hub-card__foot flex items-center justify-between gap-3">
+              <span class="hub-card__price">от {Number(u.priceFrom).toLocaleString('ru-RU')} ₽</span>
+              <a class="text-link" href={href(u.url)}>Подробнее <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white" aria-labelledby="tables-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="label">Тарифы и стандарты</span>
+        <h2 id="tables-title">{page.tablesTitle}</h2>
+        <p>{page.tablesLead}</p>
+      </div>
+      <div class="grid gap-6">
+        {page.tables.map((t) => <DataTable table={t} />)}
+      </div>
+    </div>
+  </section>
+
+  {page.calculator && (
+    <Calculator
+      mode={page.calculator.mode}
+      defaultConfig={page.calculator.defaultConfig}
+      title={page.calculator.title}
+      subtitle={page.calculator.subtitle}
+    />
+  )}
+
+  <LocalTrustBlock />
+  <FaqSection items={page.faq} />
+  <ContactForm formTitle={page.fos.title} ctaText={page.fos.cta} placeholderTask={page.fos.placeholder} />
+</BaseLayout>

@@ -1,0 +1,344 @@
+---
+import { href } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Calculator from '../components/Calculator.astro';
+import CertificatesSection from '../components/CertificatesSection.astro';
+import LocalTrustBlock from '../components/LocalTrustBlock.astro';
+import FaqSection from '../components/FaqSection.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { PAGES_TZ } from '../data/pages-tz';
+import { RATES_COMPARISON_TABLE, BLOG_ARTICLES } from '../data/extra-content';
+import DataTable from '../components/DataTable.astro';
+
+const page = PAGES_TZ['/'];
+const cases = BLOG_ARTICLES.filter((a) => a.metric).slice(0, 3);
+---
+
+<BaseLayout
+  url={page.url}
+  title={page.title}
+  description={page.description}
+  schemaTypes={page.schemaTypes}
+  breadcrumbs={page.breadcrumbs}
+  faq={page.faq}
+  serviceName={page.h1}
+  priceFrom={page.priceFrom}
+  includeCredentials={true}
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div>
+        <p class="hero__kicker">{page.hero.kicker}</p>
+        <h1 id="hero-title">{page.h1}</h1>
+        <p class="hero__lead">{page.hero.lead}</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contact">{page.hero.ctaPrimary}</a>
+          <a class="btn btn--outline-light" href="#calculator">{page.hero.ctaSecondary}</a>
+        </div>
+        <ul class="hero__facts">
+          {page.hero.facts.map((fact) => (
+            <li><svg aria-hidden="true"><use href="#i-check" /></svg>{fact}</li>
+          ))}
+        </ul>
+      </div>
+
+      <aside class="routes" aria-label="Направления работы">
+        <p class="routes__head">С чем обращаются в Омске</p>
+        <ul class="routes__list">
+          <li>
+            <a href={href("/konfiguracii/1c-erp/")}>
+              <span><strong>Внедрение 1С:ERP, КА, УТ</strong><small>Переход с 7.7 и УПП 1.3</small></span>
+              <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href={href("/uslugi/integraciya-obmen/")}>
+              <span><strong>Интеграция 1С и 1С-ЭДО</strong><small>Сайт, WB/Ozon, банк, CRM, Диадок</small></span>
+              <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href={href("/resheniya/markirovka-chestnyj-znak/")}>
+              <span><strong>Честный ЗНАК, ККТ и склад</strong><small>DataMatrix, 54-ФЗ, ТСД, агрегация</small></span>
+              <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href={href("/uslugi/soprovozhdenie/")}>
+              <span><strong>Сопровождение БП и ЗУП</strong><small>Закрытие месяца, обновления, доработки</small></span>
+              <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+          </li>
+        </ul>
+        <p class="routes__foot"><span>Омск — выезд и удалённо</span><span>СПб / РФ — по SLA</span></p>
+      </aside>
+    </div>
+  </section>
+
+  <div class="stats-band">
+    <div class="container">
+      <div class="stats">
+        <div class="stat"><strong>25 лет</strong><span>в разработке и внедрении 1С</span></div>
+        <div class="stat"><strong>80+</strong><span>проектов внедрения и доработки</span></div>
+        <div class="stat"><strong>до 2 ч</strong><span>реакция на критичный сбой по SLA</span></div>
+        <div class="stat"><strong>2 800 ₽</strong><span>стоимость часа архитектора</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section bg-paper" aria-labelledby="pains-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="pains-title">Когда 1С перестаёт помогать бизнесу</h2>
+        <p>Ошибки в конфигурации редко остаются внутри базы: они бьют по отгрузкам, налоговой отчётности и платёжному календарю.</p>
+      </div>
+      <div class="pains-grid">
+        <article class="pain">
+          <h3>Закрытие месяца зависает или даёт расхождения</h3>
+          <p>Себестоимость не рассчитывается, партии уходят в минус, бухгалтерия неделями ищет ошибки вручную.</p>
+          <div class="pain__fix"><span class="label">Решение</span><p><a class="text-link" href={href("/uslugi/audit-konsultacii/")}>Аудит регистров накопления</a> и автоматическая выверка расхождений.</p></div>
+        </article>
+        <article class="pain">
+          <h3>Всё держится на одном программисте</h3>
+          <p>Прежний специалист ушёл без документации, а у франчайзи задачи достаются новым сотрудникам.</p>
+          <div class="pain__fix"><span class="label">Решение</span><p><a class="text-link" href={href("/uslugi/dorabotka/")}>Доработка через расширения .cfe</a> с документацией по каждой задаче.</p></div>
+        </article>
+        <article class="pain">
+          <h3>Обмены с сайтом, банком и CRM сбоят</h3>
+          <p>Остатки не обновляются, заказы дублируются или теряются, клиенты получают отказы по оплаченным позициям.</p>
+          <div class="pain__fix"><span class="label">Решение</span><p><a class="text-link" href={href("/uslugi/integraciya-obmen/")}>Устойчивые HTTP- и REST-сервисы</a> с журналом ошибок.</p></div>
+        </article>
+        <article class="pain">
+          <h3>Штрафы из-за ошибок в «Честном ЗНАКе» и ККТ</h3>
+          <p>ТСД зависают, коды DataMatrix не считываются, разрешительный режим блокирует продажи на кассе.</p>
+          <div class="pain__fix"><span class="label">Решение</span><p><a class="text-link" href={href("/resheniya/markirovka-chestnyj-znak/")}>Прямая интеграция ТСД и маркировки</a> с 1С без прослоек.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <h2 id="services-title">Услуги по 1С в Омске: от точечной доработки до ERP</h2>
+        <p>Разработка по стандартам 1С и БСП, доработки — через расширения <code>.cfe</code>. Типовой код остаётся чистым, обновления ставятся без переделок.</p>
+      </div>
+
+      <article class="feature">
+        <div class="feature__main">
+          <h3>Внедрение 1С:ERP и Комплексной автоматизации</h3>
+          <p>Обследую процессы, проектирую структуру учёта, переношу справочники и остатки, настраиваю производство, казначейство и управленческую отчётность. Обучаю ключевых пользователей и сопровождаю после запуска.</p>
+          <ul class="checks checks--2col">
+            <li><a class="underline" href={href("/uslugi/perenos-dannyh/")}>Переход с 1С 7.7 и УПП 1.3</a></li>
+            <li>Учёт производства и себестоимости</li>
+            <li>Управленческий баланс и бюджет</li>
+            <li>Обучение и поддержка по SLA</li>
+          </ul>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href={href("/konfiguracii/1c-erp/")}>Подробнее о 1С:ERP</a>
+            <a class="btn btn--outline" href={href("/konfiguracii/")}>Подобрать конфигурацию</a>
+          </div>
+        </div>
+        <div class="feature__side">
+          <span class="label">Конфигурации 1С</span>
+          <ul class="config-list">
+            <li><a href={href("/konfiguracii/1c-erp/")}>1С:ERP Управление предприятием</a><span>2.5</span></li>
+            <li><a href={href("/konfiguracii/1c-kompleksnaya-avtomatizaciya/")}>1С:Комплексная автоматизация</a><span>2.5</span></li>
+            <li><a href={href("/konfiguracii/1c-upravlenie-torgovlej/")}>1С:Управление торговлей</a><span>11 / 10.3</span></li>
+            <li><a href={href("/konfiguracii/1c-buhgalteriya/")}>1С:Бухгалтерия предприятия</a><span>3.0</span></li>
+            <li><a href={href("/konfiguracii/1c-zup/")}>1С:Зарплата и управление персоналом</a><span>3.1</span></li>
+            <li><a href={href("/konfiguracii/1c-uat/")}>1С:Управление автотранспортом</a><span>ПРОФ/КОРП</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="svc-grid">
+        <article class="svc">
+          <h3><a href={href("/uslugi/integraciya-obmen/")} class="no-underline hover:text-[var(--accent)]">Интеграция 1С и 1С-ЭДО</a></h3>
+          <p>Собственные REST- и SOAP-сервисы. Обмен с сайтом, Wildberries и Ozon, банком по DirectBank, Битрикс24. Подключение <a class="underline" href={href("/uslugi/nastrojka-edo/")}>1С-ЭДО, Диадок и СБИС</a>.</p>
+          <div class="tags"><span class="tag">HTTP / JSON</span><span class="tag">DirectBank</span><span class="tag">Диадок</span><span class="tag">СБИС</span></div>
+          <div class="svc__result"><span class="label">Результат</span><p>Цены, остатки и статусы заказов обновляются автоматически.</p></div>
+        </article>
+        <article class="svc">
+          <h3><a href={href("/resheniya/markirovka-chestnyj-znak/")} class="no-underline hover:text-[var(--accent)]">Маркировка «Честный ЗНАК», ККТ и склад</a></h3>
+          <p>Коды DataMatrix, <a class="underline" href={href("/resheniya/onlajn-kassy-54fz/")}>онлайн-кассы по 54-ФЗ</a>, подключение <a class="underline" href={href("/resheniya/torgovoe-oborudovanie/")}>ТСД и сканеров</a>, поштучный учёт и агрегация.</p>
+          <div class="tags"><span class="tag">ГИС МТ</span><span class="tag">54-ФЗ</span><span class="tag">ТСД</span></div>
+          <div class="svc__result"><span class="label">Результат</span><p>Приёмка и отгрузка быстрее, риск штрафов минимален.</p></div>
+        </article>
+        <article class="svc">
+          <h3><a href={href("/uslugi/soprovozhdenie/")} class="no-underline hover:text-[var(--accent)]">Сопровождение, обновления и СКД-отчёты</a></h3>
+          <p><a class="underline" href={href("/uslugi/obnovlenie/")}>Обновление нетиповых конфигураций</a>, <a class="underline" href={href("/uslugi/otchety-obrabotki/")}>отчёты на СКД</a>, обработки, <a class="underline" href={href("/uslugi/nastrojka-administrirovanie/")}>настройка серверов 1С и RLS</a>.</p>
+          <div class="tags"><span class="tag">БП 3.0</span><span class="tag">ЗУП 3.1</span><span class="tag">СКД</span><span class="tag">Расширения</span></div>
+          <div class="svc__result"><span class="label">Результат</span><p>Обновления ставятся штатно, доработки не слетают.</p></div>
+        </article>
+        <article class="svc">
+          <h3><a href={href("/resheniya/")} class="no-underline hover:text-[var(--accent)]">Отраслевые решения</a></h3>
+          <p>Бюджетирование и казначейство в <a class="underline" href={href("/resheniya/bit-finans/")}>БИТ.Финанс</a>, строительный учёт (КС-2, КС-3) в <a class="underline" href={href("/resheniya/bit-stroitelstvo/")}>БИТ.Строительство</a>, путевые листы в <a class="underline" href={href("/konfiguracii/1c-uat/")}>1С:УАТ</a>.</p>
+          <div class="tags"><span class="tag">БИТ.Финанс</span><span class="tag">БИТ.Строительство</span><span class="tag">1С:УАТ</span></div>
+          <div class="svc__result"><span class="label">Результат</span><p>Прозрачные финансовые потоки и контроль затрат по объектам.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-cool" id="comparison" aria-labelledby="comp-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="comp-title">Франчайзи или частный архитектор в Омске</h2>
+        <p>Сравнение условий работы по ключевым для бизнеса критериям.</p>
+      </div>
+      <DataTable table={RATES_COMPARISON_TABLE} />
+    </div>
+  </section>
+
+  <Calculator
+    mode="general"
+    defaultConfig="ut"
+    title={page.calculator!.title}
+    subtitle={page.calculator!.subtitle}
+  />
+
+  <section class="section bg-white" id="process" aria-labelledby="process-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <h2 id="process-title">Как строится работа</h2>
+        <p>Цели, сроки и бюджет фиксируются до первой строки кода. Рабочая база не затрагивается до приёмки.</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="step__num" aria-hidden="true">1</span><h3>Диагностика</h3><p>Конфигурация, регистры, журнал ошибок, процессы.</p><span class="step__out">Карта рисков</span></li>
+        <li class="step"><span class="step__num" aria-hidden="true">2</span><h3>Техзадание и смета</h3><p>Декомпозиция задач и точный бюджет.</p><span class="step__out">Утверждённая смета</span></li>
+        <li class="step"><span class="step__num" aria-hidden="true">3</span><h3>Договор и NDA</h3><p>Договор с ИП, SLA, сроки, неразглашение.</p><span class="step__out">Правовая защита</span></li>
+        <li class="step"><span class="step__num" aria-hidden="true">4</span><h3>Разработка на копии</h3><p>Изменения и тесты без влияния на работу.</p><span class="step__out">Без простоев</span></li>
+        <li class="step"><span class="step__num" aria-hidden="true">5</span><h3>Релиз и передача</h3><p>Перенос в рабочую базу, документация, обучение.</p><span class="step__out">Акт и гарантия</span></li>
+      </ol>
+      <div class="audit">
+        <div>
+          <h3>Что проверяю на первой консультации</h3>
+          <p>Бесплатно, 30–40 минут, по удалённому доступу или на копии базы.</p>
+        </div>
+        <ul class="checks checks--2col">
+          <li>Версии платформы и конфигурации</li>
+          <li>Корректность закрытия периодов</li>
+          <li>Нагрузку на СУБД и скорость отчётов</li>
+          <li>Резервное копирование</li>
+          <li>Очереди обмена данными</li>
+          <li>Совместимость доработок с обновлениями</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-paper" id="pricing" aria-labelledby="pricing-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="pricing-title">Тарифы</h2>
+        <p>Три формата под разные задачи. Подробный прайс-лист и тарифы ИТС — на странице <a class="text-link" href={href("/ceny/")}>«Цены на услуги 1С»</a>.</p>
+      </div>
+      <div class="prices">
+        <article class="price">
+          <div><span class="label">Разовые задачи</span><p class="price__value">от 2 800 ₽<small>/час</small></p></div>
+          <p class="price__desc">Доработки, срочное исправление ошибок, отчёты СКД и печатные формы.</p>
+          <ul class="checks">
+            <li>Оценка трудоёмкости до старта</li>
+            <li>Разработка и отладка на копии</li>
+            <li>Отчёт по каждой задаче</li>
+            <li>Гарантия на доработки</li>
+          </ul>
+          <a class="btn btn--outline btn--block" href="#contact">Заказать доработку</a>
+        </article>
+        <article class="price price--featured">
+          <span class="price__badge">Чаще выбирают</span>
+          <div><span class="label">Сопровождение, 10 часов</span><p class="price__value">25 000 ₽<small>/мес</small></p></div>
+          <p class="price__desc">Регулярная поддержка, плановые обновления и консультации сотрудников.</p>
+          <ul class="checks">
+            <li>10 часов работы архитектора</li>
+            <li>Обновления платформы и конфигураций</li>
+            <li>Реакция по SLA от 30 минут</li>
+            <li>Контроль резервных копий</li>
+            <li>Прямой канал в Telegram</li>
+          </ul>
+          <a class="btn btn--primary btn--block" href={href("/uslugi/soprovozhdenie/")}>Подключить сопровождение</a>
+        </article>
+        <article class="price">
+          <div><span class="label">Проектное внедрение</span><p class="price__value">от 80 000 ₽<small>/проект</small></p></div>
+          <p class="price__desc">1С:ERP, КА 2.5, УТ 11 с нуля, «Честный ЗНАК» под ключ, перенос данных из 7.7.</p>
+          <ul class="checks">
+            <li>Обследование процессов</li>
+            <li>Техзадание и архитектура</li>
+            <li>Перенос справочников и остатков</li>
+            <li>Подключение оборудования и ТСД</li>
+          </ul>
+          <a class="btn btn--outline btn--block" href="#contact">Обсудить проект</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-graphite" aria-labelledby="guarantees-title">
+    <div class="container guar">
+      <div class="guar__copy">
+        <h2 id="guarantees-title">Гарантии и защита данных</h2>
+        <p>Персональная и юридическая ответственность по договору с индивидуальным предпринимателем (ИНН 550407906450).</p>
+        <div class="guar__sla">
+          <span>Время реакции на аварию</span>
+          <strong>до 2 часов</strong>
+          <small>для клиентов на сопровождении</small>
+        </div>
+      </div>
+      <div class="guar__list">
+        <div class="guar__item"><span class="guar__icon"><svg aria-hidden="true"><use href="#i-shield" /></svg></span><h3>Соглашение о неразглашении</h3><p>Базы и финансовые показатели не передаются третьим лицам.</p></div>
+        <div class="guar__item"><span class="guar__icon"><svg aria-hidden="true"><use href="#i-layers" /></svg></span><h3>Только тестовые копии</h3><p>Никаких экспериментов в рабочей базе — пользователи работают без остановок.</p></div>
+        <div class="guar__item"><span class="guar__icon"><svg aria-hidden="true"><use href="#i-code" /></svg></span><h3>Гарантия на код</h3><p>Ошибки в разработанных алгоритмах исправляю бесплатно.</p></div>
+        <div class="guar__item"><span class="guar__icon"><svg aria-hidden="true"><use href="#i-doc" /></svg></span><h3>Документация</h3><p>Комментарии в коде и описание логики — поддержка не зависит от одного человека.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white" id="cases" aria-labelledby="cases-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <h2 id="cases-title">Кейсы внедрения 1С</h2>
+        <p>Типовые задачи из практики в производстве, дистрибуции и электронной торговле. Больше материалов — в разделе <a class="text-link" href={href("/blog/")}>Блог и кейсы</a>.</p>
+      </div>
+      <div class="cases">
+        {cases.map((c) => (
+          <article class="case">
+            <div class="case__metric">
+              <strong>{c.metric}</strong>
+              <span>{c.metricSub}</span>
+            </div>
+            <div class="case__body">
+              <div class="case__meta">
+                <span>{c.categoryLabel}</span>
+                <span class="tag">{c.tags[0]}</span>
+              </div>
+              <h3>{c.title}</h3>
+              <p>{c.summary}</p>
+              <dl>
+                <div>
+                  <dt class="label">Результат</dt>
+                  <dd>{c.details}</dd>
+                </div>
+              </dl>
+              <a class="text-link mt-2" href={href(c.targetUrl)}>
+                {c.targetLabel} <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CertificatesSection compact={true} bgClass="bg-paper" />
+
+  <LocalTrustBlock />
+
+  <FaqSection items={page.faq} />
+
+  <ContactForm
+    formTitle={page.fos.title}
+    ctaText={page.fos.cta}
+    placeholderTask={page.fos.placeholder}
+  />
+</BaseLayout>

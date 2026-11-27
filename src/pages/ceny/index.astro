@@ -1,0 +1,128 @@
+---
+import { href } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DataTable from '../../components/DataTable.astro';
+import Calculator from '../../components/Calculator.astro';
+import LocalTrustBlock from '../../components/LocalTrustBlock.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { PAGES_TZ } from '../../data/pages-tz';
+import { FULL_PRICE_TABLE, ITS_TABLE, RATES_COMPARISON_TABLE } from '../../data/extra-content';
+
+const page = PAGES_TZ['/ceny/'];
+---
+
+<BaseLayout
+  url={page.url}
+  title={page.title}
+  description={page.description}
+  schemaTypes={page.schemaTypes}
+  breadcrumbs={page.breadcrumbs}
+  faq={page.faq}
+  serviceName={page.h1}
+  priceFrom={page.priceFrom}
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div>
+        <Breadcrumbs items={page.breadcrumbs} />
+        <p class="hero__kicker">{page.hero.kicker}</p>
+        <h1 id="hero-title">{page.h1}</h1>
+        <p class="hero__lead">{page.hero.lead}</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#calculator">{page.hero.ctaSecondary}</a>
+          <a class="btn btn--outline-light" href="#contact">{page.hero.ctaPrimary}</a>
+        </div>
+        <ul class="hero__facts">
+          {page.hero.facts.map((fact) => (
+            <li><svg aria-hidden="true"><use href="#i-check" /></svg>{fact}</li>
+          ))}
+        </ul>
+      </div>
+
+      <aside class="routes" aria-label="Ключевые форматы оплаты">
+        <p class="routes__head">Три формата работы</p>
+        <div class="routes__list">
+          {page.hero.highlights.map((hl) => (
+            <div class="routes__item">
+              <span><strong>{hl.title}</strong><small>{hl.note}</small></span>
+              <svg aria-hidden="true"><use href="#i-check" /></svg>
+            </div>
+          ))}
+        </div>
+        <p class="routes__foot"><span>Договор с ИП</span><span>Акты по Диадок / СБИС</span></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bg-paper" aria-labelledby="formats-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="formats-title">Форматы сотрудничества</h2>
+        <p>Выберите удобную модель — без скрытых доплат за аккаунт-менеджеров и содержание офиса.</p>
+      </div>
+      <div class="prices">
+        <article class="price">
+          <div><span class="label">Разовые задачи</span><p class="price__value">2 800 ₽<small>/час</small></p></div>
+          <p class="price__desc">Доработки, отчёты СКД, исправление ошибок и консультации.</p>
+          <ul class="checks">
+            <li>Твёрдая оценка до старта</li>
+            <li>Работа на копии базы</li>
+            <li>Документация и гарантия</li>
+          </ul>
+          <a class="btn btn--outline btn--block" href="#contact">Заказать задачу</a>
+        </article>
+        <article class="price price--featured">
+          <span class="price__badge">Выгоднее на 11%</span>
+          <div><span class="label">Сопровождение, 10 часов</span><p class="price__value">25 000 ₽<small>/мес</small></p></div>
+          <p class="price__desc">2 500 ₽/час, плановые обновления, контроль бэкапов и реакция по SLA.</p>
+          <ul class="checks">
+            <li>10 часов архитектора в месяц</li>
+            <li>Реакция на критичный сбой до 2 ч</li>
+            <li>Прямой канал в Telegram</li>
+          </ul>
+          <a class="btn btn--primary btn--block" href={href("/uslugi/soprovozhdenie/")}>Подключить пакет</a>
+        </article>
+        <article class="price">
+          <div><span class="label">Проектное внедрение</span><p class="price__value">от 80 000 ₽<small>/проект</small></p></div>
+          <p class="price__desc">Запуск 1С:ERP, КА 2.5, УТ 11, маркировки «Честный ЗНАК», миграция с 7.7.</p>
+          <ul class="checks">
+            <li>Обследование и ТЗ</li>
+            <li>Перенос остатков со сверкой ОСВ</li>
+            <li>Обучение пользователей</li>
+          </ul>
+          <a class="btn btn--outline btn--block" href="#contact">Обсудить проект</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white" id="price-table" aria-labelledby="full-price-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="label">Нативный прайс-лист</span>
+        <h2 id="full-price-title">Полный прайс-лист на услуги 1С в Омске</h2>
+        <p>Все цены указаны открыто. Нажмите на название направления, чтобы изучить состав работ.</p>
+      </div>
+      <div class="grid gap-8">
+        <DataTable table={FULL_PRICE_TABLE} />
+        <DataTable table={ITS_TABLE} />
+        <DataTable table={RATES_COMPARISON_TABLE} />
+      </div>
+    </div>
+  </section>
+
+  {page.calculator && (
+    <Calculator
+      mode={page.calculator.mode}
+      defaultConfig={page.calculator.defaultConfig}
+      title={page.calculator.title}
+      subtitle={page.calculator.subtitle}
+    />
+  )}
+
+  <LocalTrustBlock />
+  <FaqSection items={page.faq} />
+  <ContactForm formTitle={page.fos.title} ctaText={page.fos.cta} placeholderTask={page.fos.placeholder} />
+</BaseLayout>
