@@ -31,8 +31,8 @@ const page = PAGES_TZ['/kontakty/'];
         <h1 id="hero-title">{page.h1}</h1>
         <p class="hero__lead">{page.hero.lead}</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href={`tel:${SITE.phoneRaw}`}>{page.hero.ctaSecondary}</a>
-          <a class="btn btn--outline-light" href={SITE.telegramUrl} rel="noopener">Написать в Telegram</a>
+          <a class="btn btn--phone" href={`tel:${SITE.phoneRaw}`}>{page.hero.ctaSecondary}</a>
+          <a class="btn btn--tg" href={SITE.telegramUrl} rel="noopener">Написать в Telegram</a>
         </div>
         <ul class="hero__facts">
           {page.hero.facts.map((fact) => (

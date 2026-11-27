@@ -42,10 +42,10 @@ const { currentPath = '/' } = Astro.props;
     </nav>
 
     <div class="header__actions">
-      <a class="icon-btn" href={`tel:${SITE.phoneRaw}`} aria-label={`Позвонить: ${SITE.phoneDisplay}`} title={SITE.phoneDisplay}>
+      <a class="icon-btn icon-btn--phone" href={`tel:${SITE.phoneRaw}`} aria-label={`Позвонить: ${SITE.phoneDisplay}`} title={SITE.phoneDisplay}>
         <svg aria-hidden="true"><use href="#i-phone" /></svg>
       </a>
-      <a class="icon-btn" href={SITE.telegramUrl} aria-label={`Telegram: ${SITE.telegramHandle}`} title={`Telegram: ${SITE.telegramHandle}`} rel="noopener">
+      <a class="icon-btn icon-btn--tg" href={SITE.telegramUrl} aria-label={`Telegram: ${SITE.telegramHandle}`} title={`Telegram: ${SITE.telegramHandle}`} rel="noopener">
         <svg aria-hidden="true"><use href="#i-telegram" /></svg>
       </a>
       <a class="btn btn--primary btn--sm" href="#contact">Обсудить задачу</a>

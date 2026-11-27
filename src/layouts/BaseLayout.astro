@@ -149,7 +149,7 @@ const fontCss = `
   <Footer />
 
   <div class="float-contact" aria-label="Быстрая связь">
-    <a href={`tel:${SITE.phoneRaw}`} aria-label={`Позвонить ${SITE.phoneDisplay}`}>
+    <a class="is-phone" href={`tel:${SITE.phoneRaw}`} aria-label={`Позвонить ${SITE.phoneDisplay}`}>
       <svg aria-hidden="true"><use href="#i-phone" /></svg>
       <span>{SITE.phoneDisplay}</span>
     </a>
