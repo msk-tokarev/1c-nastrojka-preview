@@ -5,8 +5,7 @@ export const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   : `${import.meta.env.BASE_URL}/`;
 
 export const SITE = {
-  brandName: 'Ринат Кипкаев',
-  brandRole: 'Архитектор 1С · 25 лет',
+  brandName: '1с-настройка.рф',
   legalName: 'ИП Кипкаев Ринат Тагирович',
   inn: '550407906450',
   ogrnip: 'указан в договоре и счёте (Омск)',
