@@ -5094,7 +5094,7 @@ export const PAGES_TZ: Record<string, PageTZ> = {
         },
         {
           "title": "Email",
-          "note": "1c.kipkaev@gmail.com"
+          "note": "1sregion@mail.ru"
         },
         {
           "title": "Юридический статус",
@@ -5133,7 +5133,7 @@ export const PAGES_TZ: Record<string, PageTZ> = {
           ],
           [
             "Электронная почта",
-            "1c.kipkaev@gmail.com"
+            "1sregion@mail.ru"
           ],
           [
             "Режим работы",

@@ -17,7 +17,7 @@ export const SITE = {
   descPrefix: '☎️ +7 999 454 7300.',
   telegramHandle: '@KipkaevRinat',
   telegramUrl: 'https://t.me/KipkaevRinat',
-  email: '1c.kipkaev@gmail.com',
+  email: '1sregion@mail.ru',
   address: {
     city: 'Омск',
     region: 'Омская область',
