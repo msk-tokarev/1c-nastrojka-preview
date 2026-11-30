@@ -1,5 +1,5 @@
 ---
-import { SITE, href } from '../data/site';
+import { SITE, href, asset } from '../data/site';
 
 interface Props {
   formTitle?: string;
@@ -45,8 +45,13 @@ const {
       </ul>
     </div>
 
-    <form class="form" action="#" method="post">
+    <form class="form" action={asset('send.php')} method="post">
       <h3 class="form__title">{formTitle}</h3>
+
+      <div class="visually-hidden" aria-hidden="true">
+        <label for="fos-website">Не заполняйте это поле</label>
+        <input id="fos-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
 
       <div class="field">
         <label for="fos-name">Имя</label>

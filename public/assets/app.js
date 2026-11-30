@@ -222,7 +222,7 @@
 
   // Формы обратной связи (ФОС)
   document.querySelectorAll("form.form").forEach((form) => {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       let status = form.querySelector(".form-status");
       if (!status) {
@@ -231,7 +231,28 @@
         status.setAttribute("role", "status");
         form.append(status);
       }
-      status.textContent = "Спасибо! Заявка принята. Ринат Кипкаев свяжется с вами в течение рабочего дня (Омск, UTC+6).";
+      const btn = form.querySelector("button[type='submit']");
+      const fallback = "Не удалось отправить заявку. Позвоните +7 (999) 454-73-00 или напишите на 1sregion@mail.ru.";
+      if (btn) btn.disabled = true;
+      status.textContent = "Отправляем…";
+      try {
+        const data = new FormData(form);
+        data.set("page", location.href);
+        const res = await fetch(form.getAttribute("action"), { method: "POST", body: data });
+        let json = null;
+        try { json = await res.json(); } catch (_) { /* ответ не JSON (нет PHP) */ }
+        if (res.ok && json && json.ok) {
+          status.textContent = "Спасибо! Заявка принята. Свяжусь с вами в течение рабочего дня (Омск, UTC+6).";
+          form.reset();
+          if (typeof window.ym === "function") window.ym(114755573, "reachGoal", "form_submit");
+        } else {
+          status.textContent = (json && json.message) || fallback;
+        }
+      } catch (_) {
+        status.textContent = fallback;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     });
   });
 })();
