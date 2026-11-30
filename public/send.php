@@ -59,14 +59,62 @@ $host = preg_replace('/[^a-z0-9.\-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost'
 $body = "Имя: {$name}\nТелефон: {$phone}\nКомпания / конфигурация: {$company}\n\nЗадача:\n{$task}\n\n"
       . "Страница: {$page}\nIP: {$ip}\nВремя (UTC): " . gmdate('Y-m-d H:i:s') . "\n";
 
-$headers = [
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'From: =?UTF-8?B?' . base64_encode('Сайт 1с-настройка.рф') . "?= <no-reply@{$host}>",
-];
 $subject = '=?UTF-8?B?' . base64_encode(SUBJECT_PREFIX) . '?=';
+$fromName = '=?UTF-8?B?' . base64_encode('Сайт 1с-настройка.рф') . '?=';
 
-$sent = @mail(TO_EMAIL, $subject, $body, implode("\r\n", $headers));
+// Минимальный SMTP-клиент (SSL), без внешних библиотек. Нужен для Mail.ru.
+function smtp_send(array $cfg, string $to, string $subject, string $fromName, string $body): bool {
+    $fp = @stream_socket_client('ssl://' . $cfg['host'] . ':' . $cfg['port'], $errno, $errstr, 10);
+    if (!$fp) return false;
+    stream_set_timeout($fp, 10);
+    $read = static function ($fp): string {
+        $out = '';
+        while (($line = fgets($fp, 515)) !== false) {
+            $out .= $line;
+            if (strlen($line) < 4 || $line[3] === ' ') break;
+        }
+        return $out;
+    };
+    $cmd = static function ($fp, string $c, string $expect) use ($read): bool {
+        fwrite($fp, $c . "\r\n");
+        return strpos($read($fp), $expect) === 0;
+    };
+    if (strpos($read($fp), '220') !== 0) { fclose($fp); return false; }
+    $ok = $cmd($fp, 'EHLO ' . ($_SERVER['HTTP_HOST'] ?? 'localhost'), '250')
+       && $cmd($fp, 'AUTH LOGIN', '334')
+       && $cmd($fp, base64_encode($cfg['user']), '334')
+       && $cmd($fp, base64_encode($cfg['pass']), '235')
+       && $cmd($fp, 'MAIL FROM:<' . $cfg['user'] . '>', '250')
+       && $cmd($fp, 'RCPT TO:<' . $to . '>', '250')
+       && $cmd($fp, 'DATA', '354');
+    if (!$ok) { fclose($fp); return false; }
+    $msg = "From: {$fromName} <{$cfg['user']}>\r\n"
+         . "To: <{$to}>\r\n"
+         . "Subject: {$subject}\r\n"
+         . 'Date: ' . date('r') . "\r\n"
+         . "MIME-Version: 1.0\r\n"
+         . "Content-Type: text/plain; charset=UTF-8\r\n"
+         . "Content-Transfer-Encoding: base64\r\n\r\n"
+         . chunk_split(base64_encode($body));
+    fwrite($fp, $msg . "\r\n.\r\n");
+    $done = strpos($read($fp), '250') === 0;
+    fwrite($fp, "QUIT\r\n");
+    fclose($fp);
+    return $done;
+}
+
+$cfg = is_file(__DIR__ . '/send-config.php') ? (include __DIR__ . '/send-config.php') : [];
+if (is_array($cfg) && !empty($cfg['user']) && !empty($cfg['pass'])) {
+    $sent = smtp_send($cfg, TO_EMAIL, $subject, $fromName, $body);
+} else {
+    // Запасной вариант: встроенная функция mail() хостинга.
+    $headers = [
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        "From: {$fromName} <no-reply@{$host}>",
+    ];
+    $sent = @mail(TO_EMAIL, $subject, $body, implode("\r\n", $headers));
+}
 if (!$sent) {
     respond(500, false, 'Не удалось отправить заявку. Позвоните или напишите в Telegram.');
 }
