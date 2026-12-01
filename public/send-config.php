@@ -1,11 +1,10 @@
 <?php
-// Настройки SMTP для отправки заявок через Mail.ru.
-// 1) В Mail.ru: Настройки -> Безопасность -> «Пароли для внешних приложений» -> создать пароль (тип: «Почтовые программы»).
-// 2) Вставьте его ниже в 'pass' и загрузите файл на хостинг рядом с send.php.
-// Файл исполняется как PHP и при прямом открытии в браузере ничего не показывает.
+// SMTP settings for contact form (Mail.ru).
+// Put the Mail.ru "app password" into 'pass' (plain quotes, no spaces) and upload next to send.php.
+// Save this file as UTF-8 WITHOUT BOM (Notepad++: Encoding -> UTF-8, not "UTF-8-BOM").
 return [
     'host' => 'smtp.mail.ru',
     'port' => 465,
     'user' => '1sregion@mail.ru',
-    'pass' => '', // <- сюда пароль для внешних приложений
+    'pass' => '',
 ];

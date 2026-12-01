@@ -2,6 +2,7 @@
 // Приём заявок с форм сайта 1с-настройка.рф -> письмо на почту.
 // Требования: хостинг с PHP 7.4+ и включённой функцией mail().
 declare(strict_types=1);
+ob_start(); // swallow any stray output (BOM, warnings) so JSON stays valid
 
 const TO_EMAIL = '1sregion@mail.ru';
 const SUBJECT_PREFIX = 'Заявка с сайта 1с-настройка.рф';
@@ -11,6 +12,8 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
 function respond(int $code, bool $ok, string $message): void {
+    while (ob_get_level() > 0) { ob_end_clean(); }
+    header('Content-Type: application/json; charset=utf-8');
     http_response_code($code);
     echo json_encode(['ok' => $ok, 'message' => $message], JSON_UNESCAPED_UNICODE);
     exit;
@@ -104,8 +107,10 @@ function smtp_send(array $cfg, string $to, string $subject, string $fromName, st
 }
 
 $cfg = is_file(__DIR__ . '/send-config.php') ? (include __DIR__ . '/send-config.php') : [];
+if (is_array($cfg) && isset($cfg['pass'])) { $cfg['pass'] = preg_replace('/\s+/', '', (string)$cfg['pass']); }
 if (is_array($cfg) && !empty($cfg['user']) && !empty($cfg['pass'])) {
     $sent = smtp_send($cfg, TO_EMAIL, $subject, $fromName, $body);
+    if (!$sent) { error_log('send.php: SMTP failed (check app password / port 465 / smtp.mail.ru)'); }
 } else {
     // Запасной вариант: встроенная функция mail() хостинга.
     $headers = [
