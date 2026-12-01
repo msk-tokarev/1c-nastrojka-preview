@@ -458,7 +458,10 @@ textarea.input { height: auto; min-height: 110px; padding: 12px 15px; resize: ve
 .consent input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
 .consent a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .form__note { color: var(--muted); font-size: 13px; text-align: center; }
-.form-status { margin: 0; padding: 12px 14px; border-radius: var(--r-sm); background: #e9f3ec; color: #28603a; font-size: 14px; }
+.form-status { margin: 0; padding: 12px 14px; border-radius: var(--r-sm); background: #e9f3ec; color: #28603a; font-size: 14px; line-height: 1.5; }
+.form-status.is-error { background: #fdecec; color: #991b1b; }
+.form-status__copy { display: inline-block; margin-top: 6px; padding: 4px 10px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.form-status__copy:hover { opacity: 0.8; }
 
 .map-facade {
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--s3);

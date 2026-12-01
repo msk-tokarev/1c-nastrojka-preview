@@ -220,39 +220,70 @@
     });
   }
 
-  // Формы обратной связи (ФОС)
+  // Формы обратной связи (ФОС) — отправка через mailto: (без сторонних серверов)
   document.querySelectorAll("form.form").forEach((form) => {
-    form.addEventListener("submit", async (e) => {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
       let status = form.querySelector(".form-status");
       if (!status) {
-        status = document.createElement("p");
+        status = document.createElement("div");
         status.className = "form-status";
         status.setAttribute("role", "status");
         form.append(status);
       }
-      const btn = form.querySelector("button[type='submit']");
-      const fallback = "Не удалось отправить заявку. Позвоните +7 (999) 454-73-00 или напишите на 1sregion@mail.ru.";
-      if (btn) btn.disabled = true;
-      status.textContent = "Отправляем…";
-      try {
-        const data = new FormData(form);
-        data.set("page", location.href);
-        const res = await fetch(form.getAttribute("action"), { method: "POST", body: data });
-        let json = null;
-        try { json = await res.json(); } catch (_) { /* ответ не JSON (нет PHP) */ }
-        if (res.ok && json && json.ok) {
-          status.textContent = "Спасибо! Заявка принята. Свяжусь с вами в течение рабочего дня (Омск, UTC+6).";
-          form.reset();
-          if (typeof window.ym === "function") window.ym(114755573, "reachGoal", "form_submit");
-        } else {
-          status.textContent = (json && json.message) || fallback;
-        }
-      } catch (_) {
-        status.textContent = fallback;
-      } finally {
-        if (btn) btn.disabled = false;
+
+      const fd = new FormData(form);
+      // Ловушка для ботов (honeypot)
+      if (String(fd.get("website") || "").trim()) {
+        status.classList.remove("is-error");
+        status.textContent = "Спасибо! Заявка принята.";
+        form.reset();
+        return;
       }
+
+      const to = (form.getAttribute("data-mailto") || "1sregion@mail.ru").trim();
+      const name = String(fd.get("name") || "").trim();
+      const phone = String(fd.get("phone") || "").trim();
+      const company = String(fd.get("company") || "").trim();
+      const task = String(fd.get("task") || "").trim();
+
+      const subject = "Заявка с сайта 1с-настройка.рф";
+      const lines = [
+        `Как обратиться: ${name}`,
+        `Телефон: ${phone}`,
+        `Компания / конфигурация 1С: ${company || "—"}`,
+        "",
+        "Описание задачи:",
+        task || "—",
+        "",
+        `Страница: ${location.href}`,
+      ];
+      const bodyText = lines.join("\r\n");
+      const mailtoHref = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+
+      status.classList.remove("is-error");
+      status.innerHTML = "";
+
+      const msg = document.createElement("span");
+      msg.textContent = `Открыт ваш почтовый клиент с готовой заявкой на ${to} — просто нажмите «Отправить». `;
+      status.append(msg);
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "form-status__copy";
+      copyBtn.textContent = "Скопировать текст заявки";
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(lines.join("\n"));
+          copyBtn.textContent = "Скопировано!";
+        } catch (_) {
+          copyBtn.textContent = "Не удалось скопировать";
+        }
+      });
+      status.append(copyBtn);
+
+      if (typeof window.ym === "function") window.ym(114755573, "reachGoal", "form_submit");
+      window.location.href = mailtoHref;
     });
   });
 })();

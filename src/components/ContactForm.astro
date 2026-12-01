@@ -1,5 +1,5 @@
 ---
-import { SITE, href, asset } from '../data/site';
+import { SITE, href } from '../data/site';
 
 interface Props {
   formTitle?: string;
@@ -45,7 +45,7 @@ const {
       </ul>
     </div>
 
-    <form class="form" action={asset('send.php')} method="post">
+    <form class="form" action={`mailto:${SITE.email}`} method="post" enctype="text/plain" data-mailto={SITE.email}>
       <h3 class="form__title">{formTitle}</h3>
 
       <div class="visually-hidden" aria-hidden="true">
@@ -54,8 +54,8 @@ const {
       </div>
 
       <div class="field">
-        <label for="fos-name">Имя</label>
-        <input class="input" id="fos-name" name="name" type="text" autocomplete="name" required />
+        <label for="fos-name">Как к вам обратиться</label>
+        <input class="input" id="fos-name" name="name" type="text" autocomplete="off" placeholder="Например: Алексей (без ФИО)" required />
       </div>
 
       <div class="field">
