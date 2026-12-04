@@ -20,21 +20,74 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'npm'
-      - name: Install dependencies
-        run: npm ci
-      - name: Build static site (staging preview)
+
+      - name: Build static site for GitHub Pages subpath
         env:
-          SITE_MODE: staging
-        run: npm run build
+          BASE_PATH: /1c-nastrojka-preview
+        run: |
+          python3 - <<'PY'
+          import os
+          import pathlib
+          import re
+          import shutil
+
+          src = pathlib.Path('.').resolve()
+          dst = (src / '_site').resolve()
+          base = os.environ['BASE_PATH'].rstrip('/')
+
+          if dst.exists():
+              shutil.rmtree(dst)
+          dst.mkdir(parents=True, exist_ok=True)
+
+          excluded_top = {
+              '.git',
+              '.github',
+              '_site',
+              '.gitignore',
+              '.htaccess',
+              'api',
+              'sitemap.xml',
+              'robots.txt',
+          }
+          excluded_rel = {
+              'assets/fonts/README.txt',
+          }
+
+          for item in src.rglob('*'):
+              rel = item.relative_to(src)
+              rel_posix = rel.as_posix()
+              if rel.parts[0] in excluded_top or rel_posix in excluded_rel:
+                  continue
+              target = dst / rel
+              if item.is_dir():
+                  target.mkdir(parents=True, exist_ok=True)
+              elif item.is_file():
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(item, target)
+
+          (dst / '.nojekyll').write_text('', encoding='utf-8')
+          (dst / 'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf-8')
+
+          html_dq = re.compile(r'\b(href|src|action)="/(?!/)')
+          html_sq = re.compile(r"\b(href|src|action)='/(?!/)")
+          css_url = re.compile(r'url\(\s*([\'"]?)/(?!/)')
+
+          for html_file in dst.rglob('*.html'):
+              text = html_file.read_text(encoding='utf-8')
+              text = html_dq.sub(rf'\1="{base}/', text)
+              text = html_sq.sub(rf"\1='{base}/", text)
+              html_file.write_text(text, encoding='utf-8')
+
+          for css_file in dst.rglob('*.css'):
+              text = css_file.read_text(encoding='utf-8')
+              text = css_url.sub(rf'url(\1{base}/', text)
+              css_file.write_text(text, encoding='utf-8')
+          PY
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./_site
 
   deploy:
     environment:
