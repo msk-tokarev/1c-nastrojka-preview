@@ -6,7 +6,7 @@
   var header = document.querySelector('.site-header');
   var toggle = document.querySelector('[data-nav-toggle]');
   var nav = document.querySelector('[data-nav]');
-  var desktopQuery = window.matchMedia ? window.matchMedia('(min-width: 1120px)') : null;
+  var desktopQuery = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : null;
 
   function setNavOpen(open) {
     if (!toggle || !nav) return;
@@ -45,7 +45,22 @@
     }
   }
 
-  /* 2. Pointer-Reactive Liquid Glass Specular Sheen (Opt-in, Motion & Transparency Safe) */
+  /* 2. Direct Hero CTA -> Form Contact Focus Enhancement */
+  document.querySelectorAll('[data-focus-form]').forEach(function (cta) {
+    cta.addEventListener('click', function (e) {
+      var contactInput = document.getElementById('lead-contact');
+      var formCard = document.getElementById('lead-form');
+      if (!contactInput || !formCard) return;
+      e.preventDefault();
+      var rect = formCard.getBoundingClientRect();
+      if (rect.top < 76 || rect.bottom > window.innerHeight) {
+        formCard.scrollIntoView({ block: 'nearest' });
+      }
+      contactInput.focus({ preventScroll: true });
+    });
+  });
+
+  /* 3. Pointer-Reactive Liquid Glass Specular Sheen (Opt-in, Motion & Transparency Safe) */
   var glassElements = document.querySelectorAll('[data-liquid-glass]');
   if (glassElements.length && window.matchMedia) {
     var hoverQuery = window.matchMedia('(hover: hover)');
@@ -101,7 +116,7 @@
     });
   }
 
-  /* 3. Accessible Post-Interaction Validation + 152-FZ Single-Host Form Handler */
+  /* 4. Accessible Post-Interaction Validation + 152-FZ Single-Host Form Handler */
   var supportsUserInvalid = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(:user-invalid)');
   var dirtyMap = new WeakMap();
 
@@ -194,7 +209,7 @@
         if (firstInvalid) firstInvalid.focus();
         if (status) {
           status.setAttribute('data-state', 'error');
-          status.textContent = '⚠ Проверьте обязательные поля формы.';
+          status.textContent = 'Проверьте обязательные поля формы.';
         }
         return;
       }
@@ -214,20 +229,20 @@
           if (data && data.ok) {
             if (status) {
               status.setAttribute('data-state', 'ok');
-              status.textContent = '✓ ' + (data.message || 'Заявка отправлена. Отвечу в течение рабочего дня.');
+              status.textContent = data.message || 'Заявка принята. Отвечу в течение рабочего дня.';
             }
             form.reset();
           } else {
             if (status) {
               status.setAttribute('data-state', 'error');
-              status.textContent = '⚠ ' + ((data && data.error) || 'Ошибка отправки. Проверьте заполнение полей.');
+              status.textContent = (data && data.error) || 'Ошибка отправки. Проверьте заполнение полей.';
             }
           }
         })
         .catch(function () {
           if (status) {
             status.setAttribute('data-state', 'error');
-            status.textContent = '⚠ Ошибка соединения. Позвоните +7 (999) 454-73-00 или напишите @KipkaevRinat.';
+            status.textContent = 'Нет связи с сервером. Позвоните +7 (999) 454-73-00 или напишите @KipkaevRinat.';
           }
         });
     });
