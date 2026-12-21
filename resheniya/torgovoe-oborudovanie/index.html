@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ru" data-base="/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Подключение торгового оборудования и ТСД к 1С в Омске — сканеры, весы, принтеры</title>
+  <meta name="description" content="☎️ +7 999 454 7300. Настройка и интеграция торгового оборудования с 1С в Омске: 2D-сканеры, терминалы сбора данных (ТСД, Клеверенс, DataMobile), весы с печатью этикеток, принтеры Zebra/TSC, фискальные регистраторы.">
+  
+  <meta name="theme-color" content="#13213a">
+  <link rel="canonical" href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/torgovoe-oborudovanie/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="1с-настройка.рф — 1С в Омске">
+  <meta property="og:title" content="Подключение торгового оборудования и ТСД к 1С в Омске — сканеры, весы, принтеры">
+  <meta property="og:description" content="☎️ +7 999 454 7300. Настройка и интеграция торгового оборудования с 1С в Омске: 2D-сканеры, терминалы сбора данных (ТСД, Клеверенс, DataMobile), весы с печатью этикеток, принтеры Zebra/TSC, фискальные регистраторы.">
+  <meta property="og:url" content="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/torgovoe-oborudovanie/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Подключение торгового оборудования и ТСД к 1С в Омске — сканеры, весы, принтеры">
+  <meta name="twitter:description" content="☎️ +7 999 454 7300. Настройка и интеграция торгового оборудования с 1С в Омске: 2D-сканеры, терминалы сбора данных (ТСД, Клеверенс, DataMobile), весы с печатью этикеток, принтеры Zebra/TSC, фискальные регистраторы.">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: optional;
+  src: url("/assets/fonts/onest-cyrillic-ext.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: optional;
+  src: url("/assets/fonts/onest-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: optional;
+  src: url("/assets/fonts/onest-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: optional;
+  src: url("/assets/fonts/golos-text-cyrillic-ext.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: optional;
+  src: url("/assets/fonts/golos-text-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: optional;
+  src: url("/assets/fonts/golos-text-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","ProfessionalService"],"name":"ИП Кипкаев Ринат Тагирович — услуги 1С в Омске","url":"https://xn--1--8kca8bgsjrgdm.xn--p1ai/","telephone":"+79994547300","email":"1sregion@mail.ru","priceRange":"от 2 800 ₽/час","taxID":"550407906450","founder":{"@type":"Person","name":"Кипкаев Ринат Тагирович","jobTitle":"Ведущий разработчик 1С"},"address":{"@type":"PostalAddress","streetAddress":"ул. Учебная, д. 155","addressLocality":"Омск","addressRegion":"Омская область","postalCode":"644046","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":54.974684,"longitude":73.394885},"areaServed":[{"@type":"City","name":"Омск"},{"@type":"City","name":"Санкт-Петербург"},{"@type":"Country","name":"Россия"}],"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"19:00"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Подключение сканеров, ТСД, весов и принтеров этикеток к 1С в Омске","description":"☎️ +7 999 454 7300. Настройка и интеграция торгового оборудования с 1С в Омске: 2D-сканеры, терминалы сбора данных (ТСД, Клеверенс, DataMobile), весы с печатью этикеток, принтеры Zebra/TSC, фискальные регистраторы.","url":"https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/torgovoe-oborudovanie/","areaServed":{"@type":"City","name":"Омск"},"provider":{"@type":"ProfessionalService","name":"ИП Кипкаев Ринат Тагирович","telephone":"+79994547300","address":{"@type":"PostalAddress","addressLocality":"Омск","streetAddress":"ул. Учебная, д. 155","addressCountry":"RU"}},"offers":{"@type":"Offer","price":"4200","priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/torgovoe-oborudovanie/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://xn--1--8kca8bgsjrgdm.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Решения","item":"https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/"},{"@type":"ListItem","position":3,"name":"Торговое оборудование и ТСД","item":"https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/torgovoe-oborudovanie/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Почему сканер читает DataMatrix, но 1С выдает ошибку неверного формата кода?","acceptedAnswer":{"@type":"Answer","text":"Обычно сканер настроен на русскую раскладку клавиатуры или «съедает» управляющий символ-разделитель GS (Group Separator). Переводим сканер в режим эмуляции COM-порта и настраиваем драйвер."}},{"@type":"Question","name":"Можно ли подключить ТСД к 1С без покупки дорогого стороннего ПО?","acceptedAnswer":{"@type":"Answer","text":"В ряде случаев (например, 1С:УТ 11, Розница, мобильный клиент 1С) возможна прямая интеграция, а для высокой нагрузки на слабом Wi-Fi оптимальны Клеверенс или DataMobile. Подскажу лучший вариант под ваш склад."}},{"@type":"Question","name":"Настраиваете ли вы этикетки в 1С под конкретный размер термоленты?","acceptedAnswer":{"@type":"Answer","text":"Да, верстаем макеты ценников и этикеток DataMatrix под любой размер (58×40, 58×60, 43×25 мм и др.)."}},{"@type":"Question","name":"Выезжаете ли на склад за пределы центра Омска?","acceptedAnswer":{"@type":"Answer","text":"Да, выезжаем во все районы Омска и ближайший пригород по договорённости."}}]}</script>
+<link rel="stylesheet" href="/_astro/_slug_.tDL6dvTN.css">
+  <style id="cookie-banner-style">
+    .cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:999;max-width:720px;margin:0 auto;padding:14px 18px;border-radius:14px;background:#13213a;color:#fff;box-shadow:0 12px 32px rgba(10,18,34,.35);border:1px solid rgba(255,255,255,.14)}
+    .cookie-banner[hidden]{display:none!important}
+    .cookie-banner__inner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .cookie-banner__text{margin:0;font-size:13px;line-height:1.45;color:rgba(255,255,255,.92);flex:1 1 320px}
+    .cookie-banner__text a{color:#9fd3ff;text-decoration:underline}
+    .cookie-banner__actions{display:flex;gap:8px;flex:0 0 auto}
+    .cookie-banner .btn--outline{color:#fff;border-color:rgba(255,255,255,.45);background:transparent}
+    .cookie-banner .btn--outline:hover{background:rgba(255,255,255,.12)}
+    @media (max-width:640px){.cookie-banner{bottom:12px;left:10px;right:10px;padding:12px 14px}.cookie-banner__actions{width:100%}.cookie-banner__actions .btn{flex:1}}
+  </style>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"></path></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"></path></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m16 18 6-6-6-6M8 6l-6 6 6 6"></path></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M16 13H8M16 17H8"></path></g></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="header">
+  <div class="container header__inner">
+    <a class="brand" href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/">
+      <span class="brand__mark" aria-hidden="true">1С</span>
+      <span class="brand__text">
+        <span class="brand__name">1с-настройка.рф</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Основная навигация">
+      <div class="nav__item">
+            <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/" class="nav__link ">
+              Услуги 1С
+            </a>
+            <div class="nav__dropdown">
+                <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/soprovozhdenie/">
+                    <span>Сопровождение и ИТС</span>
+                    <small>от 25 000 ₽/мес</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/dorabotka/">
+                    <span>Доработка и БСП (.cfe)</span>
+                    <small>от 2 800 ₽/ч</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/otchety-obrabotki/">
+                    <span>Отчёты СКД и обработки</span>
+                    <small>от 5 600 ₽</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/obnovlenie/">
+                    <span>Обновление 1С</span>
+                    <small>без потери доработок</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/nastrojka-administrirovanie/">
+                    <span>Серверы и администрирование</span>
+                    <small>SQL / PostgreSQL / RLS</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/nastrojka-edo/">
+                    <span>1С-ЭДО и Контур.Диадок</span>
+                    <small>УКЭП, МЧД, роуминг</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/integraciya-obmen/">
+                    <span>Интеграции и REST API</span>
+                    <small>сайт, CRM, маркетплейсы</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/perenos-dannyh/">
+                    <span>Перенос данных и 7.7 → 8.3</span>
+                    <small>КД 2.0 и сверка ОСВ</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/audit-konsultacii/">
+                    <span>Аудит 1С и разработка ТЗ</span>
+                    <small>экспресс-аудит 0 ₽</small>
+                  </a>
+              </div>
+          </div><div class="nav__item">
+            <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/" class="nav__link ">
+              Конфигурации
+            </a>
+            <div class="nav__dropdown">
+                <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-buhgalteriya/">
+                    <span>1С:Бухгалтерия 8 (БП 3.0)</span>
+                    <small>Базовая / ПРОФ / КОРП</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-upravlenie-torgovlej/">
+                    <span>1С:Управление торговлей 11 / 10.3</span>
+                    <small>опт, склад, интеграции</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-erp/">
+                    <span>1С:ERP Управление предприятием 2.5</span>
+                    <small>производство и финансы</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-zup/">
+                    <span>1С:Зарплата и управление персоналом 3.1</span>
+                    <small>ПРОФ / КОРП, СЭДО</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-kompleksnaya-avtomatizaciya/">
+                    <span>1С:Комплексная автоматизация 2.5</span>
+                    <small>единая база учёта</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-uat/">
+                    <span>1С:Управление автотранспортом</span>
+                    <small>ГЛОНАСС, ГСМ, ЭПД</small>
+                  </a>
+              </div>
+          </div><div class="nav__item">
+            <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/" class="nav__link is-active">
+              Решения
+            </a>
+            <div class="nav__dropdown">
+                <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/onlajn-kassy-54fz/">
+                    <span>Онлайн-кассы 54-ФЗ и ОФД</span>
+                    <small>регистрация и ФФД 1.2</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/markirovka-chestnyj-znak/">
+                    <span>Маркировка «Честный ЗНАК»</span>
+                    <small>DataMatrix, УПД, ТСД</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/torgovoe-oborudovanie/">
+                    <span>Торговое оборудование и ТСД</span>
+                    <small>сканеры, весы, принтеры</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/bit-finans/">
+                    <span>Внедрение БИТ.Финанс</span>
+                    <small>казначейство и БДДС</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/bit-stroitelstvo/">
+                    <span>Внедрение БИТ.Строительство</span>
+                    <small>КС-2, КС-3, М-29</small>
+                  </a>
+              </div>
+          </div><div class="nav__item">
+            <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/ceny/" class="nav__link ">
+              Цены
+            </a>
+            
+          </div><div class="nav__item">
+            <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/blog/" class="nav__link ">
+              Блог и кейсы
+            </a>
+            
+          </div><div class="nav__item">
+            <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/kontakty/" class="nav__link ">
+              Контакты
+            </a>
+            
+          </div>
+    </nav>
+
+    <div class="header__actions">
+      <a class="icon-btn icon-btn--phone" href="tel:+79994547300" aria-label="Позвонить: +7 (999) 454-73-00" title="+7 (999) 454-73-00">
+        <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+      </a>
+      <a class="btn btn--primary btn--sm" href="#contact">Обсудить задачу</a>
+      <details class="mnav">
+        <summary aria-label="Меню"><span></span></summary>
+        <nav class="mnav__panel" aria-label="Мобильная навигация">
+          
+              <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/"><strong>Услуги 1С</strong></a>
+              <div class="mnav__sub">
+                  <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/soprovozhdenie/">Сопровождение и ИТС</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/dorabotka/">Доработка и БСП (.cfe)</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/otchety-obrabotki/">Отчёты СКД и обработки</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/obnovlenie/">Обновление 1С</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/nastrojka-administrirovanie/">Серверы и администрирование</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/nastrojka-edo/">1С-ЭДО и Контур.Диадок</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/integraciya-obmen/">Интеграции и REST API</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/perenos-dannyh/">Перенос данных и 7.7 → 8.3</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/audit-konsultacii/">Аудит 1С и разработка ТЗ</a>
+                </div>
+              <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/"><strong>Конфигурации</strong></a>
+              <div class="mnav__sub">
+                  <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-buhgalteriya/">1С:Бухгалтерия 8 (БП 3.0)</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-upravlenie-torgovlej/">1С:Управление торговлей 11 / 10.3</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-erp/">1С:ERP Управление предприятием 2.5</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-zup/">1С:Зарплата и управление персоналом 3.1</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-kompleksnaya-avtomatizaciya/">1С:Комплексная автоматизация 2.5</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-uat/">1С:Управление автотранспортом</a>
+                </div>
+              <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/"><strong>Решения</strong></a>
+              <div class="mnav__sub">
+                  <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/onlajn-kassy-54fz/">Онлайн-кассы 54-ФЗ и ОФД</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/markirovka-chestnyj-znak/">Маркировка «Честный ЗНАК»</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/torgovoe-oborudovanie/">Торговое оборудование и ТСД</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/bit-finans/">Внедрение БИТ.Финанс</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/bit-stroitelstvo/">Внедрение БИТ.Строительство</a>
+                </div>
+              <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/ceny/"><strong>Цены</strong></a>
+              
+              <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/blog/"><strong>Блог и кейсы</strong></a>
+              
+              <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/kontakty/"><strong>Контакты</strong></a>
+              
+          <a class="btn btn--primary btn--block" href="#contact">Обсудить задачу</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+  <main id="main">
+    
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div>
+        <nav class="crumbs " aria-label="Хлебные крошки">
+  <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/">Главная</a><span aria-hidden="true">/</span><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/">Решения</a><span aria-hidden="true">/</span><span aria-current="page">Торговое оборудование и ТСД</span>
+</nav>
+        <p class="hero__kicker">Подключение сканеров, ТСД, весов и принтеров к 1С · Омск</p>
+        <h1 id="hero-title">Подключение сканеров, ТСД, весов и принтеров этикеток к 1С в Омске</h1>
+        <p class="hero__lead">Подключение и настройка торгового и складского оборудования к 1С в Омске: 2D-сканеры штрихкодов, терминалы сбора данных (ТСД, Клеверенс, DataMobile), весы с печатью этикеток, принтеры Zebra/TSC/Godex, дисплеи и ФР.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contact">Вызвать специалиста по оборудованию</a>
+          <a class="btn btn--outline-light" href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/ceny/">Смотреть цены</a>
+        </div>
+        <ul class="hero__facts">
+          <li>
+              <svg aria-hidden="true"><use href="#i-check"></use></svg>
+              Выезд на склад и в магазин в Омске
+            </li><li>
+              <svg aria-hidden="true"><use href="#i-check"></use></svg>
+              Драйверы БПО 1С и эмуляция COM
+            </li><li>
+              <svg aria-hidden="true"><use href="#i-check"></use></svg>
+              Настройка шаблонов этикеток
+            </li>
+        </ul>
+      </div>
+
+      <aside class="routes" aria-label="Ключевые параметры услуги">
+        <p class="routes__head">Коротко об услуге</p>
+        <div class="routes__list">
+          <div class="routes__item">
+              <span>
+                <strong>Терминалы сбора данных (ТСД)</strong>
+                <small>Прямой обмен с 1С, Клеверенс, DataMobile</small>
+              </span>
+              <svg aria-hidden="true"><use href="#i-check"></use></svg>
+            </div><div class="routes__item">
+              <span>
+                <strong>2D-сканеры DataMatrix</strong>
+                <small>Беспроводные, проводные, режим USB-COM</small>
+              </span>
+              <svg aria-hidden="true"><use href="#i-check"></use></svg>
+            </div><div class="routes__item">
+              <span>
+                <strong>Принтеры этикеток</strong>
+                <small>Zebra, TSC, Godex, Атол — дизайн штрихкодов</small>
+              </span>
+              <svg aria-hidden="true"><use href="#i-check"></use></svg>
+            </div><div class="routes__item">
+              <span>
+                <strong>Весы и ФР</strong>
+                <small>Масса-К, Штрих-Принт, выгрузка PLU из 1С</small>
+              </span>
+              <svg aria-hidden="true"><use href="#i-check"></use></svg>
+            </div>
+        </div>
+        <p class="routes__foot">
+          <span>Омск — выезд и удалённо</span>
+          <span>Договор с ИП и NDA</span>
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bg-paper" aria-labelledby="scope-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="label">Состав работ</span>
+          <h2 id="scope-title">Какое оборудование подключаем к 1С</h2>
+        </div>
+        <p>Настраиваем стабильное взаимодействие на уровне драйверов БПО 1С, чтобы техника не «отваливалась» после перезагрузки ПК.</p>
+      </div>
+
+      <div class="svc-grid">
+        <article class="svc">
+            <h3>ТСД для склада и инвентаризации</h3>
+            <p>Развёртывание мобильной торговли и складского учёта на базе ТСД Urovo, Honeywell, Атол, Zebra: приёмка, сборка, пересчёт, маркировка.</p>
+            <div class="tags">
+                <span class="tag">ТСД</span><span class="tag">Клеверенс</span><span class="tag">DataMobile</span>
+              </div>
+            <div class="svc__result">
+              <span class="label">Результат</span>
+              <p>Ускорение инвентаризации и приёмки товара в 3–5 раз.</p>
+            </div>
+          </article><article class="svc">
+            <h3>2D-сканеры для касс, ЕГАИС и ЧЗ</h3>
+            <p>Перевод сканеров в оптимальный режим (USB-COM / разрыв клавиатуры с префиксом/суффиксом) для безошибочного чтения длинных кодов маркировки.</p>
+            <div class="tags">
+                <span class="tag">2D-сканер</span><span class="tag">DataMatrix</span><span class="tag">USB-COM</span>
+              </div>
+            <div class="svc__result">
+              <span class="label">Результат</span>
+              <p>Коды DataMatrix не обрезаются и не теряют спецсимволы GS.</p>
+            </div>
+          </article><article class="svc">
+            <h3>Принтеры этикеток и термопринтеры</h3>
+            <p>Установка драйверов, калибровка ленты и настройка шаблонов этикеток/ценников прямо в 1С с кодами EAN-13 и DataMatrix.</p>
+            <div class="tags">
+                <span class="tag">Zebra</span><span class="tag">TSC</span><span class="tag">Godex</span>
+              </div>
+            <div class="svc__result">
+              <span class="label">Результат</span>
+              <p>Чёткая печать ценников и этикеток маркировки без смещения.</p>
+            </div>
+          </article><article class="svc">
+            <h3>Весы (с печатью и прикассовые) и ФР</h3>
+            <p>Интеграция весов Масса-К, CAS, Штрих-Принт, автоматическая выгрузка весовых товаров из 1С в память весов или передача веса в чек.</p>
+            <div class="tags">
+                <span class="tag">Весы</span><span class="tag">Масса-К</span><span class="tag">БПО 1С</span>
+              </div>
+            <div class="svc__result">
+              <span class="label">Результат</span>
+              <p>Меньше пересортицы весового товара и быстрее обслуживание.</p>
+            </div>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white" id="pricing" aria-labelledby="tables-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="label">Цены и параметры</span>
+          <h2 id="tables-title">Матрица совместимости и стоимость подключения оборудования</h2>
+          <p>Выезжаем на торговые точки и склады в Омске или настраиваем удалённо.</p>
+        </div>
+        <div class="grid gap-6">
+          <div class="data-table-wrap">
+  <table class="data-table">
+    <caption>Прайс на подключение торгового оборудования к 1С в Омске</caption>
+    <thead>
+      <tr>
+        <th scope="col">Тип оборудования</th><th scope="col">Популярные бренды</th><th scope="col">Стоимость подключения</th><th scope="col">Срок</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+          <th scope="row">
+                  2D-сканер штрихкодов
+                </th><td>
+                Honeywell, Zebra, Атол, Mertech
+              </td><td>
+                от 2 800 ₽
+              </td><td>
+                1–2 часа
+              </td>
+        </tr><tr>
+          <th scope="row">
+                  Принтер этикеток + макет ценника
+                </th><td>
+                Zebra, TSC, Godex, Атол
+              </td><td>
+                от 4 200 ₽
+              </td><td>
+                2–3 часа
+              </td>
+        </tr><tr>
+          <th scope="row">
+                  Торговые / весы с печатью этикеток
+                </th><td>
+                Масса-К, Штрих-М, CAS, Rongta
+              </td><td>
+                от 4 900 ₽
+              </td><td>
+                2–4 часа
+              </td>
+        </tr><tr>
+          <th scope="row">
+                  Терминал сбора данных (ТСД) к 1С
+                </th><td>
+                Urovo, Атол, Honeywell (Клеверенс / DataMobile / 1С)
+              </td><td>
+                от 11 200 ₽
+              </td><td>
+                1–3 дня
+              </td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+        </div>
+      </div>
+    </section><section class="section bg-cool" aria-labelledby="diagram-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="label">Как строится процесс</span>
+        <h2 id="diagram-title">Как интегрируется оборудование через БПО 1С</h2>
+        <p>Используем стандартную Библиотеку подключаемого оборудования (БПО) или прямые HTTP-сервисы для ТСД.</p>
+      </div>
+      <div class="diagram-box">
+  <span class="label">Архитектура и порядок</span>
+  <h3>Как интегрируется оборудование через БПО 1С</h3>
+  <p class="text-[var(--muted)] mt-1 text-[15.5px]">Используем стандартную Библиотеку подключаемого оборудования (БПО) или прямые HTTP-сервисы для ТСД.</p>
+  <div class="diagram-flow">
+    <div class="diagram-node">
+        <span class="label">Этап 1</span>
+        <strong>Физическое подключение</strong>
+        <span>USB-COM / Ethernet / Wi-Fi + настройка портов.</span>
+      </div><div class="diagram-node">
+        <span class="label">Этап 2</span>
+        <strong>Драйвер и БПО 1С</strong>
+        <span>Установка сертифицированного драйвера в 1С.</span>
+      </div><div class="diagram-node">
+        <span class="label">Этап 3</span>
+        <strong>Тест DataMatrix и PLU</strong>
+        <span>Проверка спецсимволов GS, веса и печати.</span>
+      </div><div class="diagram-node">
+        <span class="label">Этап 4</span>
+        <strong>Инструктаж персонала</strong>
+        <span>Показываем кладовщику и кассиру порядок работы.</span>
+      </div>
+  </div>
+</div>
+    </div>
+  </section>
+
+  <section class="section bg-stone" id="about" aria-labelledby="about-title">
+  <div class="container about">
+    <div class="person">
+      <div class="person__head">
+        <span class="person__mono" aria-hidden="true">РК</span>
+        <div>
+          <p class="person__name">Кипкаев Ринат Тагирович</p>
+          <p class="person__role">Ведущий разработчик 1С в Омске</p>
+        </div>
+      </div>
+      <div class="person__facts">
+        <div><strong>25 лет</strong><span>опыт в 1С</span></div>
+        <div><strong>7.7 → 8.3</strong><span>все поколения платформы</span></div>
+        <div><strong>Омск</strong><span>выезд и удалённо</span></div>
+        <div><strong>РФ / СПб</strong><span>удалённо по SLA</span></div>
+      </div>
+      <p class="person__legal">
+        ИП Кипкаев Ринат Тагирович<br>
+        ИНН 550407906450 · г. Омск, ул. Учебная, д. 155<br>
+        <a href="tel:+79994547300" class="underline">+7 (999) 454-73-00</a> · Пн–Пт, 9:00–19:00 (Омск, UTC+6)
+      </p>
+    </div>
+
+    <div class="about__copy">
+      <span class="label">Локальное доверие и экспертиза</span>
+      <h2 id="about-title">Прямая ответственность разработчика без посредников</h2>
+      <p>
+        Инженерный подход к учётным системам в Омске и по России: нормализованная структура данных, быстрые SQL-запросы и доработки через расширения <code>.cfe</code>, которые не ломаются при обновлениях. Возможен очный выезд в офис/на склад по Омску и работа по ЭДО (Диадок, СБИС).
+      </p>
+
+      <dl class="expertise">
+        <div><dt>ERP и комплексный учёт</dt><dd>1С:ERP 2.5, 1С:КА 2.5, 1С:УТ 11 / 10.3, БСП</dd></div>
+        <div><dt>Регламентированный учёт</dt><dd>1С:Бухгалтерия 3.0, 1С:ЗУП 3.1, закрытие месяца, отчётность</dd></div>
+        <div><dt>Интеграции и ЭДО</dt><dd>HTTP/JSON, REST, 1С-ЭДО, Диадок, СБИС, DirectBank, PostgreSQL, MS SQL</dd></div>
+        <div><dt>Склад, ККТ и маркировка</dt><dd>ГИС МТ «Честный ЗНАК», ЕГАИС, 54-ФЗ, ТСД и торговое оборудование</dd></div>
+        <div><dt>Отраслевые решения</dt><dd>БИТ.Финанс, БИТ.Строительство, 1С:Управление автотранспортом (УАТ)</dd></div>
+      </dl>
+
+      
+    </div>
+  </div>
+</section>
+
+  <section class="section bg-white" id="faq" aria-labelledby="faq-title">
+  <div class="container faq">
+    <div class="faq__intro">
+      <h2 id="faq-title">Частые вопросы</h2>
+      <p>Если не нашли ответ на ваш вопрос — напишите или позвоните, разберём задачу по существу.</p>
+      <a class="text-link" href="#contact">
+        Задать вопрос разработчику
+        <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+      </a>
+    </div>
+    <div class="faq__list">
+      <details>
+          <summary>Почему сканер читает DataMatrix, но 1С выдает ошибку неверного формата кода?</summary>
+          <p>Обычно сканер настроен на русскую раскладку клавиатуры или «съедает» управляющий символ-разделитель GS (Group Separator). Переводим сканер в режим эмуляции COM-порта и настраиваем драйвер.</p>
+        </details><details>
+          <summary>Можно ли подключить ТСД к 1С без покупки дорогого стороннего ПО?</summary>
+          <p>В ряде случаев (например, 1С:УТ 11, Розница, мобильный клиент 1С) возможна прямая интеграция, а для высокой нагрузки на слабом Wi-Fi оптимальны Клеверенс или DataMobile. Подскажу лучший вариант под ваш склад.</p>
+        </details><details>
+          <summary>Настраиваете ли вы этикетки в 1С под конкретный размер термоленты?</summary>
+          <p>Да, верстаем макеты ценников и этикеток DataMatrix под любой размер (58×40, 58×60, 43×25 мм и др.).</p>
+        </details><details>
+          <summary>Выезжаете ли на склад за пределы центра Омска?</summary>
+          <p>Да, выезжаем во все районы Омска и ближайший пригород по договорённости.</p>
+        </details>
+    </div>
+  </div>
+</section>
+
+  <section class="section section--compact bg-paper" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="label">Смежные направления</span>
+          <h2 id="related-title">Полезные услуги и конфигурации 1С</h2>
+        </div>
+        <div class="hub-grid">
+          <article class="hub-card">
+              <span class="label">Решения</span>
+              <h3><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/markirovka-chestnyj-znak/" class="no-underline hover:text-[var(--accent)]">Настройка маркировки «Честный ЗНАК» в 1С под ключ в Омске</a></h3>
+              <p>Полный цикл настройки маркировки в 1С для розницы, опта, импорта и производителей: регистрация в ГИС МТ и ГС1 РУС, ЭДО и приёмка УПД, заказ и печать этикеток DataMatrix, подключение 2D-сканеров и ТСД, разрешительный режим.</p>
+              <div class="hub-card__foot flex items-center justify-between gap-3">
+                <span class="hub-card__price">от 14 000 ₽</span>
+                <a class="text-link" href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/markirovka-chestnyj-znak/">
+                  Подробнее <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+                </a>
+              </div>
+            </article><article class="hub-card">
+              <span class="label">Решения</span>
+              <h3><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/onlajn-kassy-54fz/" class="no-underline hover:text-[var(--accent)]">Регистрация онлайн-касс (ККТ) по 54-ФЗ и подключение к 1С в Омске</a></h3>
+              <p>Подключение и регистрация ККТ (Атол, Штрих-М, Эвотор, Меркурий) к 1С в Омске за 1 рабочий день. Регистрация в ФНС и ОФД, замена фискального накопителя, перепрошивка под ФФД 1.2 и разрешительный режим.</p>
+              <div class="hub-card__foot flex items-center justify-between gap-3">
+                <span class="hub-card__price">от 5 600 ₽</span>
+                <a class="text-link" href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/onlajn-kassy-54fz/">
+                  Подробнее <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+                </a>
+              </div>
+            </article><article class="hub-card">
+              <span class="label">Конфигурации</span>
+              <h3><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-upravlenie-torgovlej/" class="no-underline hover:text-[var(--accent)]">Внедрение, настройка и доработка 1С:Управление торговлей 11 / 10.3 в Омске</a></h3>
+              <p>Внедрение, настройка и доработка 1С:УТ 11 и поддержка УТ 10.3 для оптовых, розничных и e-commerce компаний Омска. Ордерный склад, ценообразование, обмен с БП 3.0, сайтом, WB/Ozon, ТСД и «Честным ЗНАКом».</p>
+              <div class="hub-card__foot flex items-center justify-between gap-3">
+                <span class="hub-card__price">от 35 000 ₽</span>
+                <a class="text-link" href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-upravlenie-torgovlej/">
+                  Подробнее <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+                </a>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section><section class="section bg-navy" id="contact" aria-labelledby="contact-title">
+  <div class="container contact">
+    <div class="contact__copy">
+      <h2 id="contact-title">Обсудим вашу задачу</h2>
+      <p>Отвечу в течение рабочего дня, проведу первичную диагностику (30–40 мин бесплатно) и зафиксирую смету.</p>
+
+      <div class="contact__quick">
+        <a class="btn btn--phone" href="tel:+79994547300">
+          <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+          Позвонить
+        </a>
+      </div>
+
+      <ul class="contact__list">
+        <li><span>Телефон</span><span>+7 (999) 454-73-00</span></li>
+        <li><span>Почта</span><a href="mailto:1sregion@mail.ru">1sregion@mail.ru</a></li>
+        <li><span>Адрес</span><span>г. Омск, ул. Учебная, д. 155</span></li>
+        <li><span>График</span><span>Пн–Пт, 9:00–19:00 (Омск, UTC+6)</span></li>
+        <li><span>Реквизиты</span><span>ИП Кипкаев Ринат Тагирович, ИНН 550407906450</span></li>
+      </ul>
+    </div>
+
+    <form class="form" action="/api/lead.php" method="post" data-lead-form>
+      <h3 class="form__title">Заказать подключение оборудования к 1С</h3>
+    <input type="hidden" name="site_id" value="1c-nastroyka-rf">
+    <input type="hidden" name="page" value="/resheniya/torgovoe-oborudovanie/">
+    <input type="hidden" name="consent_version" value="2026-12-07">
+    <input type="hidden" name="consent_url" value="/soglasie-na-obrabotku-pdn/">
+    <input type="hidden" name="policy_url" value="/politika-konfidencialnosti/">
+    <input type="hidden" name="form_rendered_at" value="">
+
+      <div class="visually-hidden" aria-hidden="true">
+        <label for="fos-website">Не заполняйте это поле</label>
+        <input id="fos-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="fos-name">Как к вам обратиться</label>
+        <input class="input" id="fos-name" name="name" type="text" autocomplete="off" placeholder="Например: Алексей (без ФИО)" required>
+      </div>
+
+      <div class="field">
+        <label for="fos-phone">Телефон</label>
+        <input class="input" id="fos-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (999) 000-00-00" required>
+      </div>
+
+      <div class="field field--full">
+        <label for="fos-company">Компания / ИНН и конфигурация 1С</label>
+        <input class="input" id="fos-company" name="company" type="text" autocomplete="organization" placeholder="Например: ООО «Сибирь», 1С:УТ 11">
+      </div>
+
+      <div class="field field--full">
+        <label for="fos-task">Описание задачи</label>
+        <textarea class="input" id="fos-task" name="task" rows="4" placeholder="Перечислите модели оборудования, конфигурацию 1С и адрес в Омске"></textarea>
+      </div>
+
+      <label class="consent">
+      <input type="checkbox" name="consent" value="1" required>
+      <span>
+        Даю <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/soglasie-na-obrabotku-pdn/" target="_blank" rel="noopener noreferrer">согласие на обработку персональных данных</a> (ст. 9 № 152-ФЗ) и ознакомлен(а) с <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/politika-konfidencialnosti/" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a>
+      </span>
+    </label>
+
+      <button class="btn btn--primary btn--block" type="submit">Вызвать специалиста</button>
+    <div class="form-status" role="status" aria-live="polite" hidden></div>
+      <p class="form__note">Контакты не передаются третьим лицам. Работаю по договору с ИП и NDA.</p>
+
+      <noscript>
+      <p class="form__note">
+        Форма работает и без JavaScript: заявка отправится напрямую на сервер. Либо позвоните +7 (999) 454-73-00 (1sregion@mail.ru).
+      </p>
+    </noscript>
+    </form>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <a class="brand" href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/">
+          <span class="brand__mark" aria-hidden="true">1С</span>
+          <span class="brand__text">
+            <span class="brand__name">1с-настройка.рф</span>
+          </span>
+        </a>
+        <p class="footer__about">
+          Внедрение, доработка, интеграция и сопровождение 1С:Предприятие в Омске (выезд и удалённо) и по всей России.
+        </p>
+      </div>
+
+      <nav aria-label="Услуги 1С">
+        <p class="footer__title">Услуги 1С</p>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/">Все услуги 1С</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/soprovozhdenie/">Сопровождение и ИТС</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/dorabotka/">Доработка (.cfe / БСП)</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/otchety-obrabotki/">Отчёты СКД и обработки</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/obnovlenie/">Обновление 1С</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/integraciya-obmen/">Интеграция и обмены</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/perenos-dannyh/">Перенос баз и 7.7 → 8.3</a>
+      </nav>
+
+      <nav aria-label="Конфигурации 1С">
+        <p class="footer__title">Конфигурации</p>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/">Подбор конфигурации</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-buhgalteriya/">1С:Бухгалтерия 3.0</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-upravlenie-torgovlej/">1С:Управление торговлей</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-erp/">1С:ERP 2.5</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-zup/">1С:ЗУП 3.1</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-kompleksnaya-avtomatizaciya/">1С:КА 2.5</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-uat/">1С:УАТ ПРОФ / КОРП</a>
+      </nav>
+
+      <nav aria-label="Решения и разделы">
+        <p class="footer__title">Решения и цены</p>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/onlajn-kassy-54fz/">Онлайн-кассы 54-ФЗ</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/markirovka-chestnyj-znak/">Маркировка «Честный ЗНАК»</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/torgovoe-oborudovanie/">Торговое оборудование и ТСД</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/bit-finans/">БИТ.Финанс</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/bit-stroitelstvo/">БИТ.Строительство</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/ceny/">Прайс-лист и тарифы ИТС</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/blog/">Блог и кейсы</a>
+      </nav>
+
+      <div class="footer__contacts">
+        <p class="footer__title">Контакты в Омске</p>
+        <a href="tel:+79994547300">+7 (999) 454-73-00</a>
+        <a href="mailto:1sregion@mail.ru">1sregion@mail.ru</a>
+        <span>г. Омск, ул. Учебная, д. 155</span>
+        <span>Пн–Пт, 9:00–19:00 (Омск, UTC+6)</span>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/kontakty/">Реквизиты и карта проезда</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 ИП Кипкаев Ринат Тагирович, ИНН 550407906450</span>
+      <span class="footer__legal" style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/politika-konfidencialnosti/">Политика обработки ПДн (152-ФЗ)</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/soglasie-na-obrabotku-pdn/">Согласие на обработку ПДн</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Уведомление об использовании cookie и веб-аналитики" hidden>
+    <div class="cookie-banner__inner">
+      <p class="cookie-banner__text">
+        Сайт использует cookie для работы форм и российскую веб-аналитику <strong>Яндекс.Метрика</strong> (статистика посещаемости, загружается только после вашего согласия). Подробнее — в <a href="/politika-konfidencialnosti/" target="_blank" rel="noopener noreferrer">Политике обработки ПДн</a>.
+      </p>
+      <div class="cookie-banner__actions">
+        <button type="button" class="btn btn--primary btn--sm" data-cookie-accept>Принять</button>
+        <button type="button" class="btn btn--outline btn--sm" data-cookie-decline>Отказаться</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

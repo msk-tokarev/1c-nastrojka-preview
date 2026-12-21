@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ru" data-base="/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1С:Бухгалтерия 8 (редакция 3.0) в Омске — настройка, доработка, закрытие месяца</title>
+  <meta name="description" content="☎️ +7 999 454 7300. Внедрение и поддержка 1С:Бухгалтерия 3.0 (Базовая, ПРОФ, КОРП) в Омске: настройка учётной политики, исправление ошибок закрытия месяца и НДС, сдача отчётности, обновления и перенос с 7.7.">
+  
+  <meta name="theme-color" content="#13213a">
+  <link rel="canonical" href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-buhgalteriya/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="1с-настройка.рф — 1С в Омске">
+  <meta property="og:title" content="1С:Бухгалтерия 8 (редакция 3.0) в Омске — настройка, доработка, закрытие месяца">
+  <meta property="og:description" content="☎️ +7 999 454 7300. Внедрение и поддержка 1С:Бухгалтерия 3.0 (Базовая, ПРОФ, КОРП) в Омске: настройка учётной политики, исправление ошибок закрытия месяца и НДС, сдача отчётности, обновления и перенос с 7.7.">
+  <meta property="og:url" content="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-buhgalteriya/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="1С:Бухгалтерия 8 (редакция 3.0) в Омске — настройка, доработка, закрытие месяца">
+  <meta name="twitter:description" content="☎️ +7 999 454 7300. Внедрение и поддержка 1С:Бухгалтерия 3.0 (Базовая, ПРОФ, КОРП) в Омске: настройка учётной политики, исправление ошибок закрытия месяца и НДС, сдача отчётности, обновления и перенос с 7.7.">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: optional;
+  src: url("/assets/fonts/onest-cyrillic-ext.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: optional;
+  src: url("/assets/fonts/onest-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: optional;
+  src: url("/assets/fonts/onest-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: optional;
+  src: url("/assets/fonts/golos-text-cyrillic-ext.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: optional;
+  src: url("/assets/fonts/golos-text-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: optional;
+  src: url("/assets/fonts/golos-text-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Настройка, доработка и сопровождение 1С:Бухгалтерия 8 (БП 3.0) в Омске","description":"☎️ +7 999 454 7300. Внедрение и поддержка 1С:Бухгалтерия 3.0 (Базовая, ПРОФ, КОРП) в Омске: настройка учётной политики, исправление ошибок закрытия месяца и НДС, сдача отчётности, обновления и перенос с 7.7.","url":"https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-buhgalteriya/","areaServed":{"@type":"City","name":"Омск"},"provider":{"@type":"ProfessionalService","name":"ИП Кипкаев Ринат Тагирович","telephone":"+79994547300","address":{"@type":"PostalAddress","addressLocality":"Омск","streetAddress":"ул. Учебная, д. 155","addressCountry":"RU"}},"offers":{"@type":"Offer","price":"2800","priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-buhgalteriya/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Настройка, доработка и сопровождение 1С:Бухгалтерия 8 (БП 3.0) в Омске","description":"☎️ +7 999 454 7300. Внедрение и поддержка 1С:Бухгалтерия 3.0 (Базовая, ПРОФ, КОРП) в Омске: настройка учётной политики, исправление ошибок закрытия месяца и НДС, сдача отчётности, обновления и перенос с 7.7.","brand":{"@type":"Brand","name":"1С:Предприятие"},"offers":{"@type":"Offer","price":"2800","priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-buhgalteriya/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://xn--1--8kca8bgsjrgdm.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Конфигурации","item":"https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/"},{"@type":"ListItem","position":3,"name":"1С:Бухгалтерия 8 (БП 3.0)","item":"https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-buhgalteriya/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Можете срочно помочь, если не сходится НДС или зависло закрытие месяца перед сдачей?","acceptedAnswer":{"@type":"Answer","text":"Да, для срочных бухгалтерских инцидентов подключаемся в день обращения, выверяем регистры на копии базы."}},{"@type":"Question","name":"Сколько стоит перенести учёт из 1С 7.7 в БП 3.0?","acceptedAnswer":{"@type":"Answer","text":"Перенос справочников и остатков со сверкой ОСВ стоит от 28 000 ₽ в зависимости от количества организаций и доработок."}},{"@type":"Question","name":"Можно ли доработать Базовую версию?","acceptedAnswer":{"@type":"Answer","text":"Доработки через расширения .cfe возможны только в ПРОФ и КОРП. При необходимости делаем апгрейд с Базовой на ПРОФ с сохранением базы."}},{"@type":"Question","name":"Обучаете ли бухгалтеров работе после настройки?","acceptedAnswer":{"@type":"Answer","text":"Да, показываем все изменения в интерфейсе и передаём краткую памятку для сотрудников."}}]}</script>
+<link rel="stylesheet" href="/_astro/_slug_.tDL6dvTN.css">
+  <style id="cookie-banner-style">
+    .cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:999;max-width:720px;margin:0 auto;padding:14px 18px;border-radius:14px;background:#13213a;color:#fff;box-shadow:0 12px 32px rgba(10,18,34,.35);border:1px solid rgba(255,255,255,.14)}
+    .cookie-banner[hidden]{display:none!important}
+    .cookie-banner__inner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .cookie-banner__text{margin:0;font-size:13px;line-height:1.45;color:rgba(255,255,255,.92);flex:1 1 320px}
+    .cookie-banner__text a{color:#9fd3ff;text-decoration:underline}
+    .cookie-banner__actions{display:flex;gap:8px;flex:0 0 auto}
+    .cookie-banner .btn--outline{color:#fff;border-color:rgba(255,255,255,.45);background:transparent}
+    .cookie-banner .btn--outline:hover{background:rgba(255,255,255,.12)}
+    @media (max-width:640px){.cookie-banner{bottom:12px;left:10px;right:10px;padding:12px 14px}.cookie-banner__actions{width:100%}.cookie-banner__actions .btn{flex:1}}
+  </style>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"></path></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"></path></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m16 18 6-6-6-6M8 6l-6 6 6 6"></path></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M16 13H8M16 17H8"></path></g></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="header">
+  <div class="container header__inner">
+    <a class="brand" href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/">
+      <span class="brand__mark" aria-hidden="true">1С</span>
+      <span class="brand__text">
+        <span class="brand__name">1с-настройка.рф</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Основная навигация">
+      <div class="nav__item">
+            <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/" class="nav__link ">
+              Услуги 1С
+            </a>
+            <div class="nav__dropdown">
+                <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/soprovozhdenie/">
+                    <span>Сопровождение и ИТС</span>
+                    <small>от 25 000 ₽/мес</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/dorabotka/">
+                    <span>Доработка и БСП (.cfe)</span>
+                    <small>от 2 800 ₽/ч</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/otchety-obrabotki/">
+                    <span>Отчёты СКД и обработки</span>
+                    <small>от 5 600 ₽</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/obnovlenie/">
+                    <span>Обновление 1С</span>
+                    <small>без потери доработок</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/nastrojka-administrirovanie/">
+                    <span>Серверы и администрирование</span>
+                    <small>SQL / PostgreSQL / RLS</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/nastrojka-edo/">
+                    <span>1С-ЭДО и Контур.Диадок</span>
+                    <small>УКЭП, МЧД, роуминг</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/integraciya-obmen/">
+                    <span>Интеграции и REST API</span>
+                    <small>сайт, CRM, маркетплейсы</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/perenos-dannyh/">
+                    <span>Перенос данных и 7.7 → 8.3</span>
+                    <small>КД 2.0 и сверка ОСВ</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/audit-konsultacii/">
+                    <span>Аудит 1С и разработка ТЗ</span>
+                    <small>экспресс-аудит 0 ₽</small>
+                  </a>
+              </div>
+          </div><div class="nav__item">
+            <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/" class="nav__link is-active">
+              Конфигурации
+            </a>
+            <div class="nav__dropdown">
+                <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-buhgalteriya/">
+                    <span>1С:Бухгалтерия 8 (БП 3.0)</span>
+                    <small>Базовая / ПРОФ / КОРП</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-upravlenie-torgovlej/">
+                    <span>1С:Управление торговлей 11 / 10.3</span>
+                    <small>опт, склад, интеграции</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-erp/">
+                    <span>1С:ERP Управление предприятием 2.5</span>
+                    <small>производство и финансы</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-zup/">
+                    <span>1С:Зарплата и управление персоналом 3.1</span>
+                    <small>ПРОФ / КОРП, СЭДО</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-kompleksnaya-avtomatizaciya/">
+                    <span>1С:Комплексная автоматизация 2.5</span>
+                    <small>единая база учёта</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-uat/">
+                    <span>1С:Управление автотранспортом</span>
+                    <small>ГЛОНАСС, ГСМ, ЭПД</small>
+                  </a>
+              </div>
+          </div><div class="nav__item">
+            <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/" class="nav__link ">
+              Решения
+            </a>
+            <div class="nav__dropdown">
+                <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/onlajn-kassy-54fz/">
+                    <span>Онлайн-кассы 54-ФЗ и ОФД</span>
+                    <small>регистрация и ФФД 1.2</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/markirovka-chestnyj-znak/">
+                    <span>Маркировка «Честный ЗНАК»</span>
+                    <small>DataMatrix, УПД, ТСД</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/torgovoe-oborudovanie/">
+                    <span>Торговое оборудование и ТСД</span>
+                    <small>сканеры, весы, принтеры</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/bit-finans/">
+                    <span>Внедрение БИТ.Финанс</span>
+                    <small>казначейство и БДДС</small>
+                  </a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/bit-stroitelstvo/">
+                    <span>Внедрение БИТ.Строительство</span>
+                    <small>КС-2, КС-3, М-29</small>
+                  </a>
+              </div>
+          </div><div class="nav__item">
+            <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/ceny/" class="nav__link ">
+              Цены
+            </a>
+            
+          </div><div class="nav__item">
+            <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/blog/" class="nav__link ">
+              Блог и кейсы
+            </a>
+            
+          </div><div class="nav__item">
+            <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/kontakty/" class="nav__link ">
+              Контакты
+            </a>
+            
+          </div>
+    </nav>
+
+    <div class="header__actions">
+      <a class="icon-btn icon-btn--phone" href="tel:+79994547300" aria-label="Позвонить: +7 (999) 454-73-00" title="+7 (999) 454-73-00">
+        <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+      </a>
+      <a class="btn btn--primary btn--sm" href="#contact">Обсудить задачу</a>
+      <details class="mnav">
+        <summary aria-label="Меню"><span></span></summary>
+        <nav class="mnav__panel" aria-label="Мобильная навигация">
+          
+              <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/"><strong>Услуги 1С</strong></a>
+              <div class="mnav__sub">
+                  <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/soprovozhdenie/">Сопровождение и ИТС</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/dorabotka/">Доработка и БСП (.cfe)</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/otchety-obrabotki/">Отчёты СКД и обработки</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/obnovlenie/">Обновление 1С</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/nastrojka-administrirovanie/">Серверы и администрирование</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/nastrojka-edo/">1С-ЭДО и Контур.Диадок</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/integraciya-obmen/">Интеграции и REST API</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/perenos-dannyh/">Перенос данных и 7.7 → 8.3</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/audit-konsultacii/">Аудит 1С и разработка ТЗ</a>
+                </div>
+              <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/"><strong>Конфигурации</strong></a>
+              <div class="mnav__sub">
+                  <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-buhgalteriya/">1С:Бухгалтерия 8 (БП 3.0)</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-upravlenie-torgovlej/">1С:Управление торговлей 11 / 10.3</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-erp/">1С:ERP Управление предприятием 2.5</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-zup/">1С:Зарплата и управление персоналом 3.1</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-kompleksnaya-avtomatizaciya/">1С:Комплексная автоматизация 2.5</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-uat/">1С:Управление автотранспортом</a>
+                </div>
+              <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/"><strong>Решения</strong></a>
+              <div class="mnav__sub">
+                  <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/onlajn-kassy-54fz/">Онлайн-кассы 54-ФЗ и ОФД</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/markirovka-chestnyj-znak/">Маркировка «Честный ЗНАК»</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/torgovoe-oborudovanie/">Торговое оборудование и ТСД</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/bit-finans/">Внедрение БИТ.Финанс</a><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/bit-stroitelstvo/">Внедрение БИТ.Строительство</a>
+                </div>
+              <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/ceny/"><strong>Цены</strong></a>
+              
+              <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/blog/"><strong>Блог и кейсы</strong></a>
+              
+              <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/kontakty/"><strong>Контакты</strong></a>
+              
+          <a class="btn btn--primary btn--block" href="#contact">Обсудить задачу</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+  <main id="main">
+    
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div>
+        <nav class="crumbs " aria-label="Хлебные крошки">
+  <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/">Главная</a><span aria-hidden="true">/</span><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/">Конфигурации</a><span aria-hidden="true">/</span><span aria-current="page">1С:Бухгалтерия 8 (БП 3.0)</span>
+</nav>
+        <p class="hero__kicker">1С:Бухгалтерия предприятия 3.0 · Омск</p>
+        <h1 id="hero-title">Настройка, доработка и сопровождение 1С:Бухгалтерия 8 (БП 3.0) в Омске</h1>
+        <p class="hero__lead">Настройка, доработка, обновление и сопровождение 1С:Бухгалтерии 8 (Базовая, ПРОФ, КОРП) в Омске. Выстраиваем учётную политику, устраняем ошибки закрытия месяца и НДС, подключаем ЭДО и DirectBank.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contact">Заказать настройку БП 3.0</a>
+          <a class="btn btn--outline-light" href="#calculator">Калькулятор работ</a>
+        </div>
+        <ul class="hero__facts">
+          <li>
+              <svg aria-hidden="true"><use href="#i-check"></use></svg>
+              Закрытие месяца без расхождений
+            </li><li>
+              <svg aria-hidden="true"><use href="#i-check"></use></svg>
+              Обмены с УТ, ЗУП, банком
+            </li><li>
+              <svg aria-hidden="true"><use href="#i-check"></use></svg>
+              Выезд к бухгалтерии в Омске
+            </li>
+        </ul>
+      </div>
+
+      <aside class="routes" aria-label="Ключевые параметры услуги">
+        <p class="routes__head">Коротко об услуге</p>
+        <div class="routes__list">
+          <div class="routes__item">
+              <span>
+                <strong>Настройка с нуля и учётная политика</strong>
+                <small>ОСНО, УСН (в т.ч. НДС при УСН), ПСН</small>
+              </span>
+              <svg aria-hidden="true"><use href="#i-check"></use></svg>
+            </div><div class="routes__item">
+              <span>
+                <strong>Исправление закрытия месяца</strong>
+                <small>Себестоимость, 20/26 счета, НДС, ОС</small>
+              </span>
+              <svg aria-hidden="true"><use href="#i-check"></use></svg>
+            </div><div class="routes__item">
+              <span>
+                <strong>Отчётность, ЭДО и DirectBank</strong>
+                <small>1С-Отчётность, СБИС, Диадок, автовыписки</small>
+              </span>
+              <svg aria-hidden="true"><use href="#i-check"></use></svg>
+            </div><div class="routes__item">
+              <span>
+                <strong>Переход с 1С 7.7 / 2.0</strong>
+                <small>Чистый перенос остатков и сверка ОСВ</small>
+              </span>
+              <svg aria-hidden="true"><use href="#i-check"></use></svg>
+            </div>
+        </div>
+        <p class="routes__foot">
+          <span>Омск — выезд и удалённо</span>
+          <span>Договор с ИП и NDA</span>
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bg-paper" aria-labelledby="scope-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="label">Состав работ</span>
+          <h2 id="scope-title">Задачи, которые решаем в 1С:Бухгалтерии 3.0</h2>
+        </div>
+        <p>Делаем работу главного бухгалтера предсказуемой — без ручных проводок и ночных сверок перед сдачей НДС.</p>
+      </div>
+
+      <div class="svc-grid">
+        <article class="svc">
+            <h3>Выверка закрытия месяца и НДС</h3>
+            <p>Находим причины незакрытия 20/25/26/44 счетов, отрицательных остатков по партиям, расхождений по счетам-фактурам и авансам.</p>
+            <div class="tags">
+                <span class="tag">Закрытие месяца</span><span class="tag">НДС</span><span class="tag">Книга продаж</span>
+              </div>
+            <div class="svc__result">
+              <span class="label">Результат</span>
+              <p>Декларация по НДС и налогу на прибыль формируются автоматически.</p>
+            </div>
+          </article><article class="svc">
+            <h3>Синхронизация БП 3.0 с торговыми базами и ЗУП</h3>
+            <p>Настраиваем и стабилизируем обмен УТ ↔ БП, Розница ↔ БП, ЗУП ↔ БП без дублирования номенклатуры и контрагентов.</p>
+            <div class="tags">
+                <span class="tag">EnterpriseData</span><span class="tag">Синхронизация</span>
+              </div>
+            <div class="svc__result">
+              <span class="label">Результат</span>
+              <p>Бухгалтерия получает готовые документы без ручного ввода.</p>
+            </div>
+          </article><article class="svc">
+            <h3>Настройка НДС на УСН, маркетплейсов и раздельного учёта</h3>
+            <p>Адаптация учётной политики под актуальные требования законодательства, учёт комиссионных продаж (WB, Ozon) и ВЭД.</p>
+            <div class="tags">
+                <span class="tag">УСН + НДС</span><span class="tag">Маркетплейсы</span><span class="tag">ВЭД</span>
+              </div>
+            <div class="svc__result">
+              <span class="label">Результат</span>
+              <p>Корректный расчёт налоговой базы без переплат.</p>
+            </div>
+          </article><article class="svc">
+            <h3>Внешние отчёты, печатные формы и доработки ПРОФ</h3>
+            <p>Дорабатываем БП 3.0 ПРОФ/КОРП через расширения .cfe (допреквизиты договоров, акты сверок, управленческие реестры платежей).</p>
+            <div class="tags">
+                <span class="tag">Расширения .cfe</span><span class="tag">СКД</span>
+              </div>
+            <div class="svc__result">
+              <span class="label">Результат</span>
+              <p>Обновления ставятся штатно перед каждым кварталом.</p>
+            </div>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white" id="pricing" aria-labelledby="tables-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="label">Цены и параметры</span>
+          <h2 id="tables-title">Сравнение версий 1С:Бухгалтерия 8 и стоимость услуг</h2>
+          <p>Поможем выбрать оптимальную поставку (Базовая, ПРОФ или КОРП) и оценим стоимость внедрения.</p>
+        </div>
+        <div class="grid gap-6">
+          <div class="data-table-wrap">
+  <table class="data-table">
+    <caption>Отличия редакций 1С:Бухгалтерия 8 (БП 3.0)</caption>
+    <thead>
+      <tr>
+        <th scope="col">Параметр</th><th scope="col">Базовая</th><th scope="col">ПРОФ</th><th scope="col">КОРП</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+          <th scope="row">
+                  Количество пользователей
+                </th><td>
+                1 пользователь
+              </td><td>
+                Несколько (по лицензиям)
+              </td><td>
+                Многопользовательская + КОРП-права
+              </td>
+        </tr><tr>
+          <th scope="row">
+                  Несколько юрлиц в одной базе
+                </th><td>
+                Нет (1 база = 1 фирма)
+              </td><td>
+                Да (многофирменный учёт)
+              </td><td>
+                Да + обособленные подразделения на отдельном балансе
+              </td>
+        </tr><tr>
+          <th scope="row">
+                  Возможность доработок (.cfe)
+                </th><td>
+                Нет (только типовая)
+              </td><td>
+                Да (расширения, КД, COM)
+              </td><td>
+                Да + ГОЗ / МСФО-элементы
+              </td>
+        </tr><tr>
+          <th scope="row">
+                  Стоимость услуг настройки
+                </th><td>
+                от 2 800 ₽
+              </td><td>
+                от 5 600 ₽
+              </td><td>
+                от 14 000 ₽
+              </td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+        </div>
+      </div>
+    </section><section class="section bg-cool" aria-labelledby="diagram-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="label">Как строится процесс</span>
+        <h2 id="diagram-title">Как наводим порядок в 1С:Бухгалтерии 3.0</h2>
+        <p>От диагностики ОСВ и настроек учётной политики до чистого закрытия квартала.</p>
+      </div>
+      <div class="diagram-box">
+  <span class="label">Архитектура и порядок</span>
+  <h3>Как наводим порядок в 1С:Бухгалтерии 3.0</h3>
+  <p class="text-[var(--muted)] mt-1 text-[15.5px]">От диагностики ОСВ и настроек учётной политики до чистого закрытия квартала.</p>
+  <div class="diagram-flow">
+    <div class="diagram-node">
+        <span class="label">Этап 1</span>
+        <strong>Экспресс-проверка учёта</strong>
+        <span>Анализируем ошибки в ОСВ и экспресс-проверке 1С.</span>
+      </div><div class="diagram-node">
+        <span class="label">Этап 2</span>
+        <strong>Настройка политики и налогов</strong>
+        <span>Проверяем способы списания затрат и ставки НДС.</span>
+      </div><div class="diagram-node">
+        <span class="label">Этап 3</span>
+        <strong>Настройка обменов и ЭДО</strong>
+        <span>Подключаем банк, УТ/ЗУП и электронный документооборот.</span>
+      </div><div class="diagram-node">
+        <span class="label">Этап 4</span>
+        <strong>Тестовое закрытие месяца</strong>
+        <span>Закрываем период на копии и передаём инструкции.</span>
+      </div>
+  </div>
+</div>
+    </div>
+  </section>
+
+  <section class="section bg-navy" id="calculator" aria-labelledby="calc-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="calc-title">Калькулятор работ по 1С:Бухгалтерии</h2>
+      <p>Оцените стоимость настройки, исправления ошибок или переноса в БП 3.0.</p>
+    </div>
+
+    <form class="calc" data-calc-widget data-calc-mode="general" action="#contact" aria-label="Калькулятор работ по 1С:Бухгалтерии">
+      <div class="calc__form">
+        <div class="field">
+          <label for="calc-config-general">Конфигурация 1С</label>
+          <select id="calc-config-general" class="input" data-calc-config>
+            <option value="bp" selected>1С:Бухгалтерия предприятия 3.0</option>
+            <option value="ut">1С:Управление торговлей 11 / 10.3</option>
+            <option value="erp">1С:ERP Управление предприятием 2.5</option>
+            <option value="ka">1С:Комплексная автоматизация 2.5</option>
+            <option value="zup">1С:Зарплата и управление персоналом 3.1</option>
+            <option value="uat">1С:Управление автотранспортом</option>
+            <option value="other">1С 7.7 / БИТ.Финанс / БИТ.Строительство</option>
+          </select>
+        </div>
+
+        <div class="field">
+            <label for="calc-task-general">Тип задачи</label>
+            <select id="calc-task-general" class="input" data-calc-task>
+              <option value="dorabotka">Доработка, отчёты СКД, расширения .cfe</option>
+              <option value="vnedrenie">Внедрение или переход на новую базу</option>
+              <option value="markirovka">Маркировка «Честный ЗНАК», ККТ, ТСД</option>
+              <option value="integraciya">Интеграция с сайтом, CRM, ЭДО, банком</option>
+              <option value="fix">Аудит, исправление ошибок, обновление</option>
+            </select>
+          </div>
+
+        <div class="field field--full">
+          <label for="calc-users-general">Количество пользователей</label>
+          <input id="calc-users-general" class="input" type="number" value="5" min="1" max="500" inputmode="numeric" data-calc-users>
+        </div>
+
+        <p class="calc__hint">
+          Базовая ставка разработчика — 2 800 ₽/час (без наценок менеджеров и офиса). Работаю по договору с ИП и NDA на копии базы.
+        </p>
+      </div>
+
+      <div class="calc__result" aria-live="polite">
+        <div class="calc__row calc__row--main">
+          <span>Ориентировочная стоимость</span>
+          <strong data-calc-price>от 33 600 ₽</strong>
+        </div>
+        <div class="calc__row">
+          <span>Срок выполнения</span>
+          <strong data-calc-time>3–5 дней</strong>
+        </div>
+        <div class="calc__row">
+          <span>Трудоёмкость</span>
+          <strong data-calc-rate>~12 ч (2 800 ₽/ч)</strong>
+        </div>
+        <p class="calc__note">Расчёт ориентировочный и не является публичной офертой. Итоговая смета утверждается до старта работ.</p>
+        <a class="btn btn--primary btn--block" href="#contact" data-calc-apply>Зафиксировать смету</a>
+      </div>
+    </form>
+  </div>
+</section><section class="section bg-stone" id="about" aria-labelledby="about-title">
+  <div class="container about">
+    <div class="person">
+      <div class="person__head">
+        <span class="person__mono" aria-hidden="true">РК</span>
+        <div>
+          <p class="person__name">Кипкаев Ринат Тагирович</p>
+          <p class="person__role">Ведущий разработчик 1С в Омске</p>
+        </div>
+      </div>
+      <div class="person__facts">
+        <div><strong>25 лет</strong><span>опыт в 1С</span></div>
+        <div><strong>7.7 → 8.3</strong><span>все поколения платформы</span></div>
+        <div><strong>Омск</strong><span>выезд и удалённо</span></div>
+        <div><strong>РФ / СПб</strong><span>удалённо по SLA</span></div>
+      </div>
+      <p class="person__legal">
+        ИП Кипкаев Ринат Тагирович<br>
+        ИНН 550407906450 · г. Омск, ул. Учебная, д. 155<br>
+        <a href="tel:+79994547300" class="underline">+7 (999) 454-73-00</a> · Пн–Пт, 9:00–19:00 (Омск, UTC+6)
+      </p>
+    </div>
+
+    <div class="about__copy">
+      <span class="label">Локальное доверие и экспертиза</span>
+      <h2 id="about-title">Прямая ответственность разработчика без посредников</h2>
+      <p>
+        Инженерный подход к учётным системам в Омске и по России: нормализованная структура данных, быстрые SQL-запросы и доработки через расширения <code>.cfe</code>, которые не ломаются при обновлениях. Возможен очный выезд в офис/на склад по Омску и работа по ЭДО (Диадок, СБИС).
+      </p>
+
+      <dl class="expertise">
+        <div><dt>ERP и комплексный учёт</dt><dd>1С:ERP 2.5, 1С:КА 2.5, 1С:УТ 11 / 10.3, БСП</dd></div>
+        <div><dt>Регламентированный учёт</dt><dd>1С:Бухгалтерия 3.0, 1С:ЗУП 3.1, закрытие месяца, отчётность</dd></div>
+        <div><dt>Интеграции и ЭДО</dt><dd>HTTP/JSON, REST, 1С-ЭДО, Диадок, СБИС, DirectBank, PostgreSQL, MS SQL</dd></div>
+        <div><dt>Склад, ККТ и маркировка</dt><dd>ГИС МТ «Честный ЗНАК», ЕГАИС, 54-ФЗ, ТСД и торговое оборудование</dd></div>
+        <div><dt>Отраслевые решения</dt><dd>БИТ.Финанс, БИТ.Строительство, 1С:Управление автотранспортом (УАТ)</dd></div>
+      </dl>
+
+      
+    </div>
+  </div>
+</section>
+
+  <section class="section bg-white" id="faq" aria-labelledby="faq-title">
+  <div class="container faq">
+    <div class="faq__intro">
+      <h2 id="faq-title">Частые вопросы</h2>
+      <p>Если не нашли ответ на ваш вопрос — напишите или позвоните, разберём задачу по существу.</p>
+      <a class="text-link" href="#contact">
+        Задать вопрос разработчику
+        <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+      </a>
+    </div>
+    <div class="faq__list">
+      <details>
+          <summary>Можете срочно помочь, если не сходится НДС или зависло закрытие месяца перед сдачей?</summary>
+          <p>Да, для срочных бухгалтерских инцидентов подключаемся в день обращения, выверяем регистры на копии базы.</p>
+        </details><details>
+          <summary>Сколько стоит перенести учёт из 1С 7.7 в БП 3.0?</summary>
+          <p>Перенос справочников и остатков со сверкой ОСВ стоит от 28 000 ₽ в зависимости от количества организаций и доработок.</p>
+        </details><details>
+          <summary>Можно ли доработать Базовую версию?</summary>
+          <p>Доработки через расширения .cfe возможны только в ПРОФ и КОРП. При необходимости делаем апгрейд с Базовой на ПРОФ с сохранением базы.</p>
+        </details><details>
+          <summary>Обучаете ли бухгалтеров работе после настройки?</summary>
+          <p>Да, показываем все изменения в интерфейсе и передаём краткую памятку для сотрудников.</p>
+        </details>
+    </div>
+  </div>
+</section>
+
+  <section class="section section--compact bg-paper" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="label">Смежные направления</span>
+          <h2 id="related-title">Полезные услуги и конфигурации 1С</h2>
+        </div>
+        <div class="hub-grid">
+          <article class="hub-card">
+              <span class="label">Услуги</span>
+              <h3><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/soprovozhdenie/" class="no-underline hover:text-[var(--accent)]">Сопровождение и обслуживание 1С в Омске по SLA</a></h3>
+              <p>Регулярная техподдержка 1С для бухгалтерии, склада и производства в Омске. Плановые обновления, контроль закрытия месяца и резервных копий, консультации сотрудников и доработки по заявкам.</p>
+              <div class="hub-card__foot flex items-center justify-between gap-3">
+                <span class="hub-card__price">от 25 000 ₽</span>
+                <a class="text-link" href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/soprovozhdenie/">
+                  Подробнее <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+                </a>
+              </div>
+            </article><article class="hub-card">
+              <span class="label">Услуги</span>
+              <h3><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/perenos-dannyh/" class="no-underline hover:text-[var(--accent)]">Перенос баз 1С, остатков и переход с 1С 7.7 / УПП на 8.3</a></h3>
+              <p>Аккуратный перенос справочников, входящих остатков и исторических документов между базами 1С в Омске. Переводим компании с 1С 7.7, УПП 1.3, КА 1.1 и УТ 10.3 на современные конфигурации без остановки бизнеса.</p>
+              <div class="hub-card__foot flex items-center justify-between gap-3">
+                <span class="hub-card__price">от 19 600 ₽</span>
+                <a class="text-link" href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/perenos-dannyh/">
+                  Подробнее <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+                </a>
+              </div>
+            </article><article class="hub-card">
+              <span class="label">Конфигурации</span>
+              <h3><a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-zup/" class="no-underline hover:text-[var(--accent)]">Настройка, доработка и обновление 1С:ЗУП 3.1 ПРОФ и КОРП в Омске</a></h3>
+              <p>Настройка, доработка и обновление 1С:Зарплата и управление персоналом 3.1 в Омске. Сложные системы мотивации и KPI, сдельная оплата, районный коэффициент (1,15 в Омске), СЭДО СФР, воинский учёт и синхронизация с БП/ERP.</p>
+              <div class="hub-card__foot flex items-center justify-between gap-3">
+                <span class="hub-card__price">от 19 600 ₽</span>
+                <a class="text-link" href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-zup/">
+                  Подробнее <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+                </a>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section><section class="section bg-navy" id="contact" aria-labelledby="contact-title">
+  <div class="container contact">
+    <div class="contact__copy">
+      <h2 id="contact-title">Обсудим вашу задачу</h2>
+      <p>Отвечу в течение рабочего дня, проведу первичную диагностику (30–40 мин бесплатно) и зафиксирую смету.</p>
+
+      <div class="contact__quick">
+        <a class="btn btn--phone" href="tel:+79994547300">
+          <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+          Позвонить
+        </a>
+      </div>
+
+      <ul class="contact__list">
+        <li><span>Телефон</span><span>+7 (999) 454-73-00</span></li>
+        <li><span>Почта</span><a href="mailto:1sregion@mail.ru">1sregion@mail.ru</a></li>
+        <li><span>Адрес</span><span>г. Омск, ул. Учебная, д. 155</span></li>
+        <li><span>График</span><span>Пн–Пт, 9:00–19:00 (Омск, UTC+6)</span></li>
+        <li><span>Реквизиты</span><span>ИП Кипкаев Ринат Тагирович, ИНН 550407906450</span></li>
+      </ul>
+    </div>
+
+    <form class="form" action="/api/lead.php" method="post" data-lead-form>
+      <h3 class="form__title">Заказать настройку 1С:Бухгалтерии 3.0</h3>
+    <input type="hidden" name="site_id" value="1c-nastroyka-rf">
+    <input type="hidden" name="page" value="/konfiguracii/1c-buhgalteriya/">
+    <input type="hidden" name="consent_version" value="2026-12-07">
+    <input type="hidden" name="consent_url" value="/soglasie-na-obrabotku-pdn/">
+    <input type="hidden" name="policy_url" value="/politika-konfidencialnosti/">
+    <input type="hidden" name="form_rendered_at" value="">
+
+      <div class="visually-hidden" aria-hidden="true">
+        <label for="fos-website">Не заполняйте это поле</label>
+        <input id="fos-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="fos-name">Как к вам обратиться</label>
+        <input class="input" id="fos-name" name="name" type="text" autocomplete="off" placeholder="Например: Алексей (без ФИО)" required>
+      </div>
+
+      <div class="field">
+        <label for="fos-phone">Телефон</label>
+        <input class="input" id="fos-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (999) 000-00-00" required>
+      </div>
+
+      <div class="field field--full">
+        <label for="fos-company">Компания / ИНН и конфигурация 1С</label>
+        <input class="input" id="fos-company" name="company" type="text" autocomplete="organization" placeholder="Например: ООО «Сибирь», 1С:УТ 11">
+      </div>
+
+      <div class="field field--full">
+        <label for="fos-task">Описание задачи</label>
+        <textarea class="input" id="fos-task" name="task" rows="4" placeholder="Опишите вашу задачу по БП 3.0 (настройка, закрытие месяца, переход, обмен)"></textarea>
+      </div>
+
+      <label class="consent">
+      <input type="checkbox" name="consent" value="1" required>
+      <span>
+        Даю <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/soglasie-na-obrabotku-pdn/" target="_blank" rel="noopener noreferrer">согласие на обработку персональных данных</a> (ст. 9 № 152-ФЗ) и ознакомлен(а) с <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/politika-konfidencialnosti/" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a>
+      </span>
+    </label>
+
+      <button class="btn btn--primary btn--block" type="submit">Отправить заявку</button>
+    <div class="form-status" role="status" aria-live="polite" hidden></div>
+      <p class="form__note">Контакты не передаются третьим лицам. Работаю по договору с ИП и NDA.</p>
+
+      <noscript>
+      <p class="form__note">
+        Форма работает и без JavaScript: заявка отправится напрямую на сервер. Либо позвоните +7 (999) 454-73-00 (1sregion@mail.ru).
+      </p>
+    </noscript>
+    </form>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <a class="brand" href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/">
+          <span class="brand__mark" aria-hidden="true">1С</span>
+          <span class="brand__text">
+            <span class="brand__name">1с-настройка.рф</span>
+          </span>
+        </a>
+        <p class="footer__about">
+          Внедрение, доработка, интеграция и сопровождение 1С:Предприятие в Омске (выезд и удалённо) и по всей России.
+        </p>
+      </div>
+
+      <nav aria-label="Услуги 1С">
+        <p class="footer__title">Услуги 1С</p>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/">Все услуги 1С</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/soprovozhdenie/">Сопровождение и ИТС</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/dorabotka/">Доработка (.cfe / БСП)</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/otchety-obrabotki/">Отчёты СКД и обработки</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/obnovlenie/">Обновление 1С</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/integraciya-obmen/">Интеграция и обмены</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/uslugi/perenos-dannyh/">Перенос баз и 7.7 → 8.3</a>
+      </nav>
+
+      <nav aria-label="Конфигурации 1С">
+        <p class="footer__title">Конфигурации</p>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/">Подбор конфигурации</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-buhgalteriya/">1С:Бухгалтерия 3.0</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-upravlenie-torgovlej/">1С:Управление торговлей</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-erp/">1С:ERP 2.5</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-zup/">1С:ЗУП 3.1</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-kompleksnaya-avtomatizaciya/">1С:КА 2.5</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/konfiguracii/1c-uat/">1С:УАТ ПРОФ / КОРП</a>
+      </nav>
+
+      <nav aria-label="Решения и разделы">
+        <p class="footer__title">Решения и цены</p>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/onlajn-kassy-54fz/">Онлайн-кассы 54-ФЗ</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/markirovka-chestnyj-znak/">Маркировка «Честный ЗНАК»</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/torgovoe-oborudovanie/">Торговое оборудование и ТСД</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/bit-finans/">БИТ.Финанс</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/resheniya/bit-stroitelstvo/">БИТ.Строительство</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/ceny/">Прайс-лист и тарифы ИТС</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/blog/">Блог и кейсы</a>
+      </nav>
+
+      <div class="footer__contacts">
+        <p class="footer__title">Контакты в Омске</p>
+        <a href="tel:+79994547300">+7 (999) 454-73-00</a>
+        <a href="mailto:1sregion@mail.ru">1sregion@mail.ru</a>
+        <span>г. Омск, ул. Учебная, д. 155</span>
+        <span>Пн–Пт, 9:00–19:00 (Омск, UTC+6)</span>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/kontakty/">Реквизиты и карта проезда</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 ИП Кипкаев Ринат Тагирович, ИНН 550407906450</span>
+      <span class="footer__legal" style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/politika-konfidencialnosti/">Политика обработки ПДн (152-ФЗ)</a>
+        <a href="https://xn--1--8kca8bgsjrgdm.xn--p1ai/soglasie-na-obrabotku-pdn/">Согласие на обработку ПДн</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Уведомление об использовании cookie и веб-аналитики" hidden>
+    <div class="cookie-banner__inner">
+      <p class="cookie-banner__text">
+        Сайт использует cookie для работы форм и российскую веб-аналитику <strong>Яндекс.Метрика</strong> (статистика посещаемости, загружается только после вашего согласия). Подробнее — в <a href="/politika-konfidencialnosti/" target="_blank" rel="noopener noreferrer">Политике обработки ПДн</a>.
+      </p>
+      <div class="cookie-banner__actions">
+        <button type="button" class="btn btn--primary btn--sm" data-cookie-accept>Принять</button>
+        <button type="button" class="btn btn--outline btn--sm" data-cookie-decline>Отказаться</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
